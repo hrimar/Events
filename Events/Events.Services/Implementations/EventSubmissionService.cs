@@ -32,4 +32,9 @@ public class EventSubmissionService : IEventSubmissionService
         var submission = await _repository.GetDetailsAsync(id, cancellationToken);
         return submission?.UserId == userId ? submission : null;
     }
+
+    public async Task<List<EventSubmission>> GetForUserAsync(string userId, CancellationToken cancellationToken = default)
+    {
+        return await _repository.GetByUserAsync(userId, cancellationToken);
+    }
 }

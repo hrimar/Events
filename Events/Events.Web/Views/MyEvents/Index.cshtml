@@ -1,0 +1,66 @@
+@model List<Events.Models.Entities.EventSubmission>
+@using Events.Models.Enums
+@using Events.Services.Time
+@using Events.Web.Localization
+@using Events.Web.Resources
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResources> Localizer
+
+@* "My events" (GS-REQ-011, 11.4). Spam is shown as "Rejected" without a reason (11.4.3). Title and noindex are set in
+   MyEventsController. *@
+@{
+    var dateFormat = CultureHelper.ShortDateFormat(CultureHelper.IsEnglish());
+}
+
+<div class="container py-5">
+    <div class="gs-narrow">
+        <h1 class="gs-h1 mb-4">@Localizer["MyEvents_Heading"]</h1>
+
+        @if (Model.Count == 0)
+        {
+            <p>@Localizer["MyEvents_Empty"]</p>
+        }
+        else
+        {
+            <ul class="list-unstyled">
+                @foreach (var submission in Model)
+                {
+                    var dates = submission.StartDate.ToString(dateFormat) +
+                        (submission.EndDate.HasValue ? " – " + submission.EndDate.Value.ToString(dateFormat) : string.Empty);
+                    var submittedOn = SofiaTimeZone.FromUtc(submission.SubmittedAtUtc).ToString(dateFormat);
+
+                    <li class="gs-my-event">
+                        <div class="d-flex flex-wrap justify-content-between gap-2">
+                            <h2 class="gs-my-event-title">@submission.Name</h2>
+                            @switch (submission.Status)
+                            {
+                                case EventSubmissionStatus.Pending:
+                                    <span class="badge text-bg-warning align-self-start">@Localizer["MyEvents_StatusPending"]</span>
+                                    break;
+                                case EventSubmissionStatus.Approved:
+                                    <span class="badge text-bg-success align-self-start">@Localizer["MyEvents_StatusApproved"]</span>
+                                    break;
+                                default:
+                                    <span class="badge text-bg-secondary align-self-start">@Localizer["MyEvents_StatusRejected"]</span>
+                                    break;
+                            }
+                        </div>
+                        <p class="mb-1">@Localizer["MyEvents_EventDate", dates]</p>
+                        <p class="mb-1 small gs-muted-text">@Localizer["MyEvents_SubmittedOn", submittedOn]</p>
+
+                        @if (submission.Status == EventSubmissionStatus.Approved && submission.PublishedEventId.HasValue)
+                        {
+                            <a asp-controller="Events" asp-action="Details" asp-route-id="@submission.PublishedEventId">@Localizer["MyEvents_ViewEvent"]</a>
+                        }
+                        else if (submission.Status == EventSubmissionStatus.Rejected && !string.IsNullOrWhiteSpace(submission.RejectionReason))
+                        {
+                            <p class="mb-0">@Localizer["MyEvents_Reason", submission.RejectionReason]</p>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+
+        <a class="gs-btn gs-btn-primary mt-3" asp-controller="AddEvent" asp-action="Index">@Localizer["MyEvents_AddEvent"]</a>
+    </div>
+</div>

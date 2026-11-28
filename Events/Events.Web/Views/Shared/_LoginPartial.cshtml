@@ -19,6 +19,9 @@
             <li>
                 <a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">@Localizer["Nav_Manage"]</a>
             </li>
+            <li>
+                <a class="dropdown-item" asp-area="" asp-controller="MyEvents" asp-action="Index">@Localizer["Nav_MyEvents"]</a>
+            </li>
             @if (User.IsInRole("Administrator") || User.IsInRole("EventManager"))
             {
                 <li>

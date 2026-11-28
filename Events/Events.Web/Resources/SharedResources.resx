@@ -2655,4 +2655,41 @@
   <data name="Email_SubmissionAdmin_Open" xml:space="preserve">
     <value>Отвори в админа</value>
   </data>
+  <!-- GS-REQ-011: My events -->
+  <data name="Nav_MyEvents" xml:space="preserve">
+    <value>Моите събития</value>
+  </data>
+  <data name="MyEvents_Title" xml:space="preserve">
+    <value>Моите събития</value>
+  </data>
+  <data name="MyEvents_Heading" xml:space="preserve">
+    <value>Моите събития</value>
+  </data>
+  <data name="MyEvents_Empty" xml:space="preserve">
+    <value>Още нямаш подадени събития.</value>
+  </data>
+  <data name="MyEvents_AddEvent" xml:space="preserve">
+    <value>Добави събитие</value>
+  </data>
+  <data name="MyEvents_EventDate" xml:space="preserve">
+    <value>Дата: {0}</value>
+  </data>
+  <data name="MyEvents_SubmittedOn" xml:space="preserve">
+    <value>Подадено на {0}</value>
+  </data>
+  <data name="MyEvents_StatusPending" xml:space="preserve">
+    <value>Чака одобрение</value>
+  </data>
+  <data name="MyEvents_StatusApproved" xml:space="preserve">
+    <value>Публикувано</value>
+  </data>
+  <data name="MyEvents_StatusRejected" xml:space="preserve">
+    <value>Отхвърлено</value>
+  </data>
+  <data name="MyEvents_ViewEvent" xml:space="preserve">
+    <value>Виж събитието</value>
+  </data>
+  <data name="MyEvents_Reason" xml:space="preserve">
+    <value>Причина: {0}</value>
+  </data>
 </root>

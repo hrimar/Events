@@ -929,3 +929,15 @@ a.gs-tag:focus-visible {
   margin: 0 auto 12px;
   border-radius: 8px;
 }
+
+/* "My events" list (GS-REQ-011, 11.4). */
+.gs-my-event {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--gs-line);
+}
+
+.gs-my-event-title {
+  margin: 0 0 4px;
+  font-size: 19px;
+  font-weight: 800;
+}
