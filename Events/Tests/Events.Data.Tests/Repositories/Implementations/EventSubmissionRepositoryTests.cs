@@ -30,14 +30,14 @@ public class EventSubmissionRepositoryTests : IDisposable
 
     private static EventSubmission CreateSubmission(
         string userId, string name, DateTime submittedAtUtc,
-        EventSubmissionStatus status = EventSubmissionStatus.Pending, params DateTime[] days)
+        EventSubmissionStatus status = EventSubmissionStatus.Pending)
     {
         var submission = new EventSubmission
         {
             UserId = userId,
             Name = name,
             CategoryId = 1,
-            StartDate = days.Length > 0 ? days.Min() : new DateTime(2026, 12, 10),
+            StartDate = new DateTime(2026, 12, 10),
             Description = new string('a', 60),
             ImageUrl = "/media/1200/abc.webp",
             ThumbnailUrl = "/media/480/abc.webp",
@@ -47,27 +47,20 @@ public class EventSubmissionRepositoryTests : IDisposable
             Status = status
         };
 
-        foreach (var day in days)
-        {
-            submission.Dates.Add(new EventSubmissionDate { Date = day });
-        }
-
         return submission;
     }
 
     [Fact]
-    public async Task AddAsync_SavesSubmissionWithDays_DetailsReadsThemInDateOrder()
+    public async Task AddAsync_SavesSubmission_DetailsReadsUserAndCategory()
     {
-        var submission = CreateSubmission("u1", "Concert", Now, EventSubmissionStatus.Pending,
-            new DateTime(2026, 12, 16), new DateTime(2026, 12, 10));
+        var submission = CreateSubmission("u1", "Concert", Now);
 
         await CreateRepository().AddAsync(submission);
 
         using var readContext = InMemoryDbContextFactory.Create(_databaseName);
         var saved = await new EventSubmissionRepository(readContext).GetDetailsAsync(submission.Id);
         Assert.NotNull(saved);
-        Assert.Equal([new DateTime(2026, 12, 10), new DateTime(2026, 12, 16)], saved!.Dates.Select(d => d.Date));
-        Assert.Equal("one@example.com", saved.User.Email);
+        Assert.Equal("one@example.com", saved!.User.Email);
         Assert.Equal("Music", saved.Category.Name);
     }
 
@@ -121,7 +114,7 @@ public class EventSubmissionRepositoryTests : IDisposable
     [Fact]
     public async Task GetForUpdateAsync_ChangesAreSaved()
     {
-        var submission = CreateSubmission("u1", "Concert", Now, EventSubmissionStatus.Pending, new DateTime(2026, 12, 10));
+        var submission = CreateSubmission("u1", "Concert", Now);
         _context.EventSubmissions.Add(submission);
         await _context.SaveChangesAsync();
 
@@ -129,21 +122,14 @@ public class EventSubmissionRepositoryTests : IDisposable
         var tracked = await repository.GetForUpdateAsync(submission.Id);
         tracked!.Status = EventSubmissionStatus.Rejected;
         tracked.RejectionReason = "Not in Sofia";
-        tracked.Actions.Add(new EventSubmissionAction
-        {
-            Action = EventSubmissionActionType.Rejected,
-            PerformedByUserId = "admin-id",
-            PerformedBy = "admin",
-            PerformedAtUtc = Now
-        });
+        tracked.ReviewedBy = "admin";
         await repository.SaveChangesAsync();
 
         using var readContext = InMemoryDbContextFactory.Create(_databaseName);
         var saved = await new EventSubmissionRepository(readContext).GetDetailsAsync(submission.Id);
         Assert.Equal(EventSubmissionStatus.Rejected, saved!.Status);
         Assert.Equal("Not in Sofia", saved.RejectionReason);
-        Assert.Single(saved.Actions);
-        Assert.Single(saved.Dates);
+        Assert.Equal("admin", saved.ReviewedBy);
     }
 
     [Fact]

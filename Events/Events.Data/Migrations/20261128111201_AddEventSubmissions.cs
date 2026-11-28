@@ -11,22 +11,6 @@ namespace Events.Data.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<string>(
-                name: "AddEventIntroBg",
-                table: "SiteContents",
-                type: "nvarchar(500)",
-                maxLength: 500,
-                nullable: false,
-                defaultValue: "");
-
-            migrationBuilder.AddColumn<string>(
-                name: "AddEventIntroEn",
-                table: "SiteContents",
-                type: "nvarchar(500)",
-                maxLength: 500,
-                nullable: false,
-                defaultValue: "");
-
             migrationBuilder.AddColumn<int>(
                 name: "Source",
                 table: "Events",
@@ -65,7 +49,10 @@ namespace Events.Data.Migrations
                     OrganizerWebsite = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
                     ConsentAtUtc = table.Column<DateTime>(type: "datetime2", nullable: false),
                     RejectionReason = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
-                    ReviewedAtUtc = table.Column<DateTime>(type: "datetime2", nullable: true)
+                    ReviewedByUserId = table.Column<string>(type: "nvarchar(450)", maxLength: 450, nullable: true),
+                    ReviewedBy = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                    ReviewedAtUtc = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    PublishedEventId = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -89,86 +76,18 @@ namespace Events.Data.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
+                        name: "FK_EventSubmissions_Events_PublishedEventId",
+                        column: x => x.PublishedEventId,
+                        principalTable: "Events",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.SetNull);
+                    table.ForeignKey(
                         name: "FK_EventSubmissions_SubCategories_SubCategoryId",
                         column: x => x.SubCategoryId,
                         principalTable: "SubCategories",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.SetNull);
                 });
-
-            migrationBuilder.CreateTable(
-                name: "EventSubmissionActions",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    SubmissionId = table.Column<int>(type: "int", nullable: false),
-                    Action = table.Column<int>(type: "int", nullable: false),
-                    PerformedByUserId = table.Column<string>(type: "nvarchar(450)", maxLength: 450, nullable: false),
-                    PerformedBy = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: false),
-                    PerformedAtUtc = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    Note = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_EventSubmissionActions", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_EventSubmissionActions_EventSubmissions_SubmissionId",
-                        column: x => x.SubmissionId,
-                        principalTable: "EventSubmissions",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "EventSubmissionDates",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    SubmissionId = table.Column<int>(type: "int", nullable: false),
-                    Date = table.Column<DateTime>(type: "date", nullable: false),
-                    EventId = table.Column<int>(type: "int", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_EventSubmissionDates", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_EventSubmissionDates_EventSubmissions_SubmissionId",
-                        column: x => x.SubmissionId,
-                        principalTable: "EventSubmissions",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_EventSubmissionDates_Events_EventId",
-                        column: x => x.EventId,
-                        principalTable: "Events",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.SetNull);
-                });
-
-            migrationBuilder.UpdateData(
-                table: "SiteContents",
-                keyColumn: "Id",
-                keyValue: 1,
-                columns: new[] { "AddEventIntroBg", "AddEventIntroEn" },
-                values: new object[] { "Организираш събитие в София? Изпрати го тук. Ще го прегледаме и публикуваме до 2 работни дни.", "Organising an event in Sofia? Submit it here. We will review it and publish it within 2 working days." });
-
-            migrationBuilder.CreateIndex(
-                name: "IX_EventSubmissionActions_SubmissionId",
-                table: "EventSubmissionActions",
-                column: "SubmissionId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_EventSubmissionDates_EventId",
-                table: "EventSubmissionDates",
-                column: "EventId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_EventSubmissionDates_SubmissionId_Date",
-                table: "EventSubmissionDates",
-                columns: new[] { "SubmissionId", "Date" },
-                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_EventSubmissions_CanonicalVenueId",
@@ -179,6 +98,11 @@ namespace Events.Data.Migrations
                 name: "IX_EventSubmissions_CategoryId",
                 table: "EventSubmissions",
                 column: "CategoryId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_EventSubmissions_PublishedEventId",
+                table: "EventSubmissions",
+                column: "PublishedEventId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_EventSubmissions_Status_SubmittedAtUtc",
@@ -200,21 +124,7 @@ namespace Events.Data.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "EventSubmissionActions");
-
-            migrationBuilder.DropTable(
-                name: "EventSubmissionDates");
-
-            migrationBuilder.DropTable(
                 name: "EventSubmissions");
-
-            migrationBuilder.DropColumn(
-                name: "AddEventIntroBg",
-                table: "SiteContents");
-
-            migrationBuilder.DropColumn(
-                name: "AddEventIntroEn",
-                table: "SiteContents");
 
             migrationBuilder.DropColumn(
                 name: "Source",

@@ -46,7 +46,7 @@ public class EventSubmission
     // First day (Sofia date, no time part).
     public DateTime StartDate { get; set; }
 
-    // Last day of a period; null for a one-day event.
+    // Last day of a period (at most 7 days); null for a one-day event. On approval every day becomes one event.
     public DateTime? EndDate { get; set; }
 
     // Null when the organizer ticked "the time is not known yet".
@@ -100,12 +100,17 @@ public class EventSubmission
     [MaxLength(500)]
     public string? RejectionReason { get; set; }
 
-    // Time of the approval, rejection or spam mark; the retention periods count from it (11.7).
+    // Who approved, rejected or marked the submission as spam, and when (11.6.7). These actions are final, so the last
+    // one is the whole history. The admin is kept by id and name without a foreign key, so the record stays when the
+    // admin account is deleted. The 90-day deletion of rejected and spam submissions counts from ReviewedAtUtc (11.7).
+    [MaxLength(450)]
+    public string? ReviewedByUserId { get; set; }
+
+    [MaxLength(256)]
+    public string? ReviewedBy { get; set; }
+
     public DateTime? ReviewedAtUtc { get; set; }
 
-    // The performance days in Sofia: one for a one-day event, the ticked days of a period otherwise. Each becomes
-    // one event on approval (no EndDate on Event, user decision 28.11.2026).
-    public ICollection<EventSubmissionDate> Dates { get; set; } = new List<EventSubmissionDate>();
-
-    public ICollection<EventSubmissionAction> Actions { get; set; } = new List<EventSubmissionAction>();
+    // First event created on approval (one per day of a period, no EndDate on Event); "My events" links to it (11.4.2).
+    public int? PublishedEventId { get; set; }
 }

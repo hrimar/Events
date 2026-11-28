@@ -25,9 +25,6 @@ public class EventSubmissionRepository : IEventSubmissionRepository
     {
         return await _context.EventSubmissions
             .AsNoTracking()
-            .AsSplitQuery()
-            .Include(s => s.Dates.OrderBy(d => d.Date))
-            .Include(s => s.Actions.OrderBy(a => a.PerformedAtUtc))
             .Include(s => s.Category)
             .Include(s => s.SubCategory)
             .Include(s => s.CanonicalVenue)
@@ -38,7 +35,6 @@ public class EventSubmissionRepository : IEventSubmissionRepository
     public async Task<EventSubmission?> GetForUpdateAsync(int id, CancellationToken cancellationToken = default)
     {
         return await _context.EventSubmissions
-            .Include(s => s.Dates)
             .FirstOrDefaultAsync(s => s.Id == id, cancellationToken);
     }
 
@@ -46,7 +42,6 @@ public class EventSubmissionRepository : IEventSubmissionRepository
     {
         return await _context.EventSubmissions
             .AsNoTracking()
-            .Include(s => s.Dates.OrderBy(d => d.Date))
             .Where(s => s.UserId == userId)
             .OrderByDescending(s => s.SubmittedAtUtc)
             .ThenByDescending(s => s.Id)
@@ -58,8 +53,6 @@ public class EventSubmissionRepository : IEventSubmissionRepository
     {
         return await _context.EventSubmissions
             .AsNoTracking()
-            .AsSplitQuery()
-            .Include(s => s.Dates.OrderBy(d => d.Date))
             .Include(s => s.CanonicalVenue)
             .Include(s => s.Category)
             .Where(s => s.Status == status)
