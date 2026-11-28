@@ -1,4 +1,5 @@
 using Events.Models.Entities;
+using Events.Models.Enums;
 
 namespace Events.Services.Interfaces;
 
@@ -13,4 +14,22 @@ public interface IEventSubmissionService
 
     // The user's submissions, newest first ("My events", 11.4).
     Task<List<EventSubmission>> GetForUserAsync(string userId, CancellationToken cancellationToken = default);
+
+    // Admin list: one status, oldest first (11.6.1).
+    Task<List<EventSubmission>> GetByStatusAsync(
+        EventSubmissionStatus status, int skip, int take, CancellationToken cancellationToken = default);
+
+    // Number of submissions per status (filter and the "pending" badge in the admin menu).
+    Task<Dictionary<EventSubmissionStatus, int>> CountByStatusAsync(CancellationToken cancellationToken = default);
+
+    // Admin detail with category, venue and user. Read-only.
+    Task<EventSubmission?> GetDetailsAsync(int id, CancellationToken cancellationToken = default);
+
+    // Tracked submission for the admin's changes; saved with SaveChangesAsync.
+    Task<EventSubmission?> GetForUpdateAsync(int id, CancellationToken cancellationToken = default);
+
+    Task SaveChangesAsync(CancellationToken cancellationToken = default);
+
+    // Events on the same days with the same normalized title, or at the same venue (11.6.3, simplified with the user).
+    Task<List<Event>> FindPossibleDuplicatesAsync(EventSubmission submission);
 }

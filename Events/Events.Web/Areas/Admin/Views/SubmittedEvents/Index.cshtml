@@ -1,0 +1,76 @@
+@model SubmittedEventsIndexViewModel
+@using Events.Models.Enums
+@using Events.Services.Time
+
+@{
+    ViewData["Title"] = "Submitted Events";
+    var statuses = new[] { EventSubmissionStatus.Pending, EventSubmissionStatus.Approved, EventSubmissionStatus.Rejected, EventSubmissionStatus.Spam };
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="fas fa-inbox me-2"></i>Submitted Events</h1>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<ul class="nav nav-pills mb-4">
+    @foreach (var status in statuses)
+    {
+        <li class="nav-item">
+            <a class="nav-link @(status == Model.Status ? "active" : "")" asp-action="Index" asp-route-status="@status">
+                @status <span class="badge text-bg-light ms-1">@(Model.Counts.GetValueOrDefault(status))</span>
+            </a>
+        </li>
+    }
+</ul>
+
+@if (Model.Submissions.Count == 0)
+{
+    <div class="alert alert-info">No submissions with status @Model.Status.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Date</th>
+                    <th>Venue</th>
+                    <th>Organizer</th>
+                    <th>Submitted</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var submission in Model.Submissions)
+                {
+                    <tr>
+                        <td><a asp-action="Details" asp-route-id="@submission.Id">@submission.Name</a></td>
+                        <td class="text-nowrap">
+                            @submission.StartDate.ToString("dd.MM.yyyy")@(submission.EndDate.HasValue ? " – " + submission.EndDate.Value.ToString("dd.MM.yyyy") : "")
+                        </td>
+                        <td>@(submission.CanonicalVenue?.Name ?? submission.NewVenueName + " (new)")</td>
+                        <td>@submission.OrganizerName</td>
+                        <td class="text-nowrap">@SofiaTimeZone.FromUtc(submission.SubmittedAtUtc).ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@submission.Status</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <nav class="d-flex gap-2">
+        @if (Model.Page > 1)
+        {
+            <a class="btn btn-outline-secondary btn-sm" asp-action="Index" asp-route-status="@Model.Status" asp-route-page="@(Model.Page - 1)">Previous</a>
+        }
+        @if (Model.HasNextPage)
+        {
+            <a class="btn btn-outline-secondary btn-sm" asp-action="Index" asp-route-status="@Model.Status" asp-route-page="@(Model.Page + 1)">Next</a>
+        }
+    </nav>
+}

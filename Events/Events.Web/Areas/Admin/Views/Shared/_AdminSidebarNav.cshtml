@@ -1,3 +1,16 @@
+@using Events.Models.Enums
+@using Events.Services.Interfaces
+@inject IEventSubmissionService SubmissionService
+@{
+    // Pending organizer submissions for the menu badge (GS-REQ-011, 11.6). The menu is rendered twice per page (desktop
+    // and offcanvas), so the count is read once per request.
+    const string pendingKey = "PendingSubmissionsCount";
+    if (Context.Items[pendingKey] is not int pendingSubmissions)
+    {
+        pendingSubmissions = (await SubmissionService.CountByStatusAsync()).GetValueOrDefault(EventSubmissionStatus.Pending);
+        Context.Items[pendingKey] = pendingSubmissions;
+    }
+}
 <ul class="nav flex-column">
     <li class="nav-item">
         <a class="admin-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : "")"
@@ -33,6 +46,16 @@
         <a class="admin-nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Uncategorized" ? "active" : "")"
            asp-area="Admin" asp-controller="Events" asp-action="Uncategorized">
             <i class="fas fa-question-circle me-2"></i>Uncategorized
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="admin-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "SubmittedEvents" ? "active" : "")"
+           asp-area="Admin" asp-controller="SubmittedEvents" asp-action="Index">
+            <i class="fas fa-inbox me-2"></i>Submitted Events
+            @if (pendingSubmissions > 0)
+            {
+                <span class="badge rounded-pill text-bg-danger ms-1" title="Pending">@pendingSubmissions</span>
+            }
         </a>
     </li>
     <li class="nav-item">
