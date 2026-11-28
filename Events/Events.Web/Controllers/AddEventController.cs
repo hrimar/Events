@@ -33,6 +33,7 @@ public class AddEventController : Controller
     private readonly ISubCategoryService _subCategoryService;
     private readonly IVenueService _venueService;
     private readonly IAccountConfirmationEmailSender _confirmationEmailSender;
+    private readonly IEventSubmissionNotifier _notifier;
     private readonly IStringLocalizer<SharedResources> _localizer;
     private readonly ISofiaClock _clock;
     private readonly ILogger<AddEventController> _logger;
@@ -45,6 +46,7 @@ public class AddEventController : Controller
         ISubCategoryService subCategoryService,
         IVenueService venueService,
         IAccountConfirmationEmailSender confirmationEmailSender,
+        IEventSubmissionNotifier notifier,
         IStringLocalizer<SharedResources> localizer,
         ISofiaClock clock,
         ILogger<AddEventController> logger)
@@ -56,6 +58,7 @@ public class AddEventController : Controller
         _subCategoryService = subCategoryService;
         _venueService = venueService;
         _confirmationEmailSender = confirmationEmailSender;
+        _notifier = notifier;
         _localizer = localizer;
         _clock = clock;
         _logger = logger;
@@ -128,6 +131,13 @@ public class AddEventController : Controller
 
         await _submissionService.SubmitAsync(submission);
         _logger.LogInformation("Event submission {SubmissionId} received from user {UserId}", submission.Id, user.Id);
+
+        // E-mails to the organizer and the admin (GS-REQ-011, 11.5.2, 11.5.4); a failure is only logged.
+        var saved = await _submissionService.GetOwnAsync(submission.Id, user.Id);
+        if (saved != null && !string.IsNullOrEmpty(user.Email))
+        {
+            await _notifier.SendReceivedAsync(saved, user.Email);
+        }
 
         return RedirectToAction(nameof(Thanks), new { id = submission.Id });
     }

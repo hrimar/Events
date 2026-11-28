@@ -203,6 +203,10 @@ static void ConfigureEmail(WebApplicationBuilder builder)
     builder.Services.AddTransient<IEmailSender, SmtpEmailSender>();
     // Localized account confirmation e-mail that keeps the return URL (GS-REQ-011, 11.1).
     builder.Services.AddScoped<IAccountConfirmationEmailSender, AccountConfirmationEmailSender>();
+
+    // E-mails about organizer "Add event" submissions; the admin address is "EventSubmissions:AdminEmail" (GS-REQ-011, 11.5).
+    builder.Services.Configure<EventSubmissionOptions>(builder.Configuration.GetSection(EventSubmissionOptions.SectionName));
+    builder.Services.AddScoped<IEventSubmissionNotifier, EventSubmissionNotifier>();
 }
 
 static void ConfigureLocalization(WebApplicationBuilder builder)

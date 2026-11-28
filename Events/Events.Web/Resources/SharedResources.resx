@@ -2630,4 +2630,29 @@
   <data name="AddEvent_Val_ImageFailed" xml:space="preserve">
     <value>Изображението не можа да бъде записано. Опитай отново.</value>
   </data>
+  <!-- GS-REQ-011: submission e-mails -->
+  <data name="Email_Greeting" xml:space="preserve">
+    <value>Здравей,</value>
+  </data>
+  <data name="Email_Yes" xml:space="preserve">
+    <value>Да</value>
+  </data>
+  <data name="Email_SubmissionReceived_Subject" xml:space="preserve">
+    <value>Получихме събитието „{0}“</value>
+  </data>
+  <data name="Email_SubmissionReceived_MyEvents" xml:space="preserve">
+    <value>Статуса можеш да следиш в</value>
+  </data>
+  <data name="Email_SubmissionReceived_MyEventsLink" xml:space="preserve">
+    <value>„Моите събития“</value>
+  </data>
+  <data name="Email_SubmissionReceived_Summary" xml:space="preserve">
+    <value>Изпратени данни</value>
+  </data>
+  <data name="Email_SubmissionAdmin_Subject" xml:space="preserve">
+    <value>Ново предложено събитие: {0}, {1}</value>
+  </data>
+  <data name="Email_SubmissionAdmin_Open" xml:space="preserve">
+    <value>Отвори в админа</value>
+  </data>
 </root>

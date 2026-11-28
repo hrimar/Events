@@ -982,4 +982,14 @@
   <data name="AddEvent_Val_ImageType" xml:space="preserve"><value>The image must be JPEG, PNG or WebP.</value></data>
   <data name="AddEvent_Val_ImageTooSmall" xml:space="preserve"><value>The image must be at least 800×450 pixels.</value></data>
   <data name="AddEvent_Val_ImageFailed" xml:space="preserve"><value>The image could not be saved. Please try again.</value></data>
+
+  <!-- GS-REQ-011: submission e-mails -->
+  <data name="Email_Greeting" xml:space="preserve"><value>Hello,</value></data>
+  <data name="Email_Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Email_SubmissionReceived_Subject" xml:space="preserve"><value>We received the event “{0}”</value></data>
+  <data name="Email_SubmissionReceived_MyEvents" xml:space="preserve"><value>You can follow its status in</value></data>
+  <data name="Email_SubmissionReceived_MyEventsLink" xml:space="preserve"><value>“My events”</value></data>
+  <data name="Email_SubmissionReceived_Summary" xml:space="preserve"><value>Submitted details</value></data>
+  <data name="Email_SubmissionAdmin_Subject" xml:space="preserve"><value>New submitted event: {0}, {1}</value></data>
+  <data name="Email_SubmissionAdmin_Open" xml:space="preserve"><value>Open in the admin</value></data>
 </root>
