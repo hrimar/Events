@@ -317,6 +317,7 @@ static void RegisterServices(WebApplicationBuilder builder)
     builder.Services.AddScoped<IEventsPeriodViewBuilder, EventsPeriodViewBuilder>();
     builder.Services.AddScoped<IVenueService, VenueService>();
     builder.Services.AddScoped<ISiteContentService, SiteContentService>();
+    builder.Services.AddScoped<IEventSubmissionService, EventSubmissionService>();
     builder.Services.AddScoped<ISeoMetaService, SeoMetaService>();
     builder.Services.AddScoped<IHomeQuickFilterService, HomeQuickFilterService>();
 

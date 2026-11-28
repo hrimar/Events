@@ -108,6 +108,8 @@ public class SeoController : Controller
             "Disallow: /Admin/\n" +   // admin area - no SEO value, has its own auth anyway
             "Disallow: /Identity/\n" + // login/register/manage account pages
             "Disallow: /api/\n" +     // JSON endpoints, not crawlable pages
+            "Disallow: /add-event\n" + // organizer form and "My events", for logged-in users (GS-REQ-011)
+            "Disallow: /my-events\n" +
 
             // Only the parameters whose pages must not be indexed are blocked (GS-REQ-008, 8.3). Sort, pages, tags,
             // subcategory, "free only" and "period" stay crawlable: their pages canonicalize to "/Events",
@@ -126,6 +128,8 @@ public class SeoController : Controller
             // The same rules for the English version under "/en/" (GS-REQ-010, 10.3). "/en/Admin" and "/en/api"
             // redirect to the unprefixed URLs (CulturePathMiddleware); Identity also works under "/en/".
             "Disallow: /en/Identity/\n" +
+            "Disallow: /en/add-event\n" +
+            "Disallow: /en/my-events\n" +
             "Disallow: /en/Events?*fromDate=\n" +
             "Disallow: /en/Events?*toDate=\n" +
             "Disallow: /en/Events?*search=\n" +

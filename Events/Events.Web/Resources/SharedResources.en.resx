@@ -910,4 +910,76 @@
   <data name="Email_Confirm_Ignore" xml:space="preserve"><value>If you did not create this account, simply ignore this email.</value></data>
   <data name="Msg_Login_EmailNotConfirmed" xml:space="preserve"><value>Your email address is not confirmed yet. Open the link in the confirmation email or request a new one below.</value></data>
   <data name="ConfirmEmail_Continue" xml:space="preserve"><value>Continue</value></data>
+
+  <!-- GS-REQ-011: Add event form -->
+  <data name="Footer_AddEvent" xml:space="preserve"><value>Add an event</value></data>
+  <data name="AddEvent_Title" xml:space="preserve"><value>Add an event</value></data>
+  <data name="AddEvent_Heading" xml:space="preserve"><value>Add an event</value></data>
+  <data name="AddEvent_Intro" xml:space="preserve"><value>Organising an event in Sofia? Submit it here. We will review it and publish it within 2 working days.</value></data>
+  <data name="AddEvent_GuestText" xml:space="preserve"><value>To add an event, log in or create an account.</value></data>
+  <data name="AddEvent_Login" xml:space="preserve"><value>Log in</value></data>
+  <data name="AddEvent_Register" xml:space="preserve"><value>Register</value></data>
+  <data name="AddEvent_EmailNotConfirmedText" xml:space="preserve"><value>Your email address is not confirmed yet. Open the link in the confirmation email to be able to add events.</value></data>
+  <data name="AddEvent_ResendConfirmation" xml:space="preserve"><value>Send the confirmation email again</value></data>
+  <data name="AddEvent_ConfirmationSent" xml:space="preserve"><value>We sent you a new confirmation email.</value></data>
+  <data name="AddEvent_LockedText" xml:space="preserve"><value>Your account is blocked and cannot add events.</value></data>
+  <data name="AddEvent_RequiredNote" xml:space="preserve"><value>Fields marked with * are required.</value></data>
+  <data name="AddEvent_EventSection" xml:space="preserve"><value>Event</value></data>
+  <data name="AddEvent_Name" xml:space="preserve"><value>Title</value></data>
+  <data name="AddEvent_Category" xml:space="preserve"><value>Category</value></data>
+  <data name="AddEvent_Choose" xml:space="preserve"><value>Choose</value></data>
+  <data name="AddEvent_SubCategory" xml:space="preserve"><value>Subcategory</value></data>
+  <data name="AddEvent_StartDate" xml:space="preserve"><value>Start date</value></data>
+  <data name="AddEvent_StartTime" xml:space="preserve"><value>Start time</value></data>
+  <data name="AddEvent_TimeUnknown" xml:space="preserve"><value>The time is not known yet</value></data>
+  <data name="AddEvent_EndDate" xml:space="preserve"><value>End date</value></data>
+  <data name="AddEvent_EndDateHint" xml:space="preserve"><value>Only for events on several consecutive days (up to {0} days). If the performances are on separate days, submit each date separately.</value></data>
+  <data name="AddEvent_Venue" xml:space="preserve"><value>Venue</value></data>
+  <data name="AddEvent_VenueNotListed" xml:space="preserve"><value>The venue is not in the list</value></data>
+  <data name="AddEvent_NewVenueName" xml:space="preserve"><value>Venue name</value></data>
+  <data name="AddEvent_NewVenueAddress" xml:space="preserve"><value>Address</value></data>
+  <data name="AddEvent_Description" xml:space="preserve"><value>Description</value></data>
+  <data name="AddEvent_DescriptionHint" xml:space="preserve"><value>50 to 3000 characters, plain text. Line breaks are kept.</value></data>
+  <data name="AddEvent_Image" xml:space="preserve"><value>Image</value></data>
+  <data name="AddEvent_ImageHint" xml:space="preserve"><value>JPEG, PNG or WebP, up to 10 MB, at least 800×450 pixels. You can drop it here.</value></data>
+  <data name="AddEvent_ChooseImage" xml:space="preserve"><value>Choose image</value></data>
+  <data name="AddEvent_TicketUrl" xml:space="preserve"><value>Link for tickets or registration</value></data>
+  <data name="AddEvent_IsFree" xml:space="preserve"><value>Free entry</value></data>
+  <data name="AddEvent_NameEn" xml:space="preserve"><value>Title in English (optional)</value></data>
+  <data name="AddEvent_OrganizerSection" xml:space="preserve"><value>Organizer</value></data>
+  <data name="AddEvent_OrganizerNote" xml:space="preserve"><value>This information is not published. We use it only to contact you.</value></data>
+  <data name="AddEvent_OrganizerName" xml:space="preserve"><value>Name of the organizer or organization</value></data>
+  <data name="AddEvent_OrganizerEmail" xml:space="preserve"><value>Email (from your account; status messages are sent to it)</value></data>
+  <data name="AddEvent_OrganizerPhone" xml:space="preserve"><value>Phone</value></data>
+  <data name="AddEvent_OrganizerWebsite" xml:space="preserve"><value>Website or Facebook page</value></data>
+  <data name="AddEvent_ConsentBefore" xml:space="preserve"><value>I confirm that I have the right to publish this information and the image, and I accept the</value></data>
+  <data name="AddEvent_ConsentLink" xml:space="preserve"><value>Privacy Policy</value></data>
+  <data name="AddEvent_Submit" xml:space="preserve"><value>Submit the event</value></data>
+  <data name="AddEvent_ThanksTitle" xml:space="preserve"><value>Thank you!</value></data>
+  <data name="AddEvent_ThanksHeading" xml:space="preserve"><value>Thank you!</value></data>
+  <data name="AddEvent_ThanksText" xml:space="preserve"><value>We received the event “{0}”. We will review it and write to you at {1}.</value></data>
+  <data name="AddEvent_AddAnother" xml:space="preserve"><value>Add another event</value></data>
+  <data name="AddEvent_BackHome" xml:space="preserve"><value>Back to the home page</value></data>
+  <data name="AddEvent_Val_Required" xml:space="preserve"><value>This field is required.</value></data>
+  <data name="AddEvent_Val_NameLength" xml:space="preserve"><value>The title must be 5 to 150 characters long.</value></data>
+  <data name="AddEvent_Val_NameEnLength" xml:space="preserve"><value>The English title can be up to 150 characters long.</value></data>
+  <data name="AddEvent_Val_VenueLength" xml:space="preserve"><value>The venue name can be up to 200 characters long.</value></data>
+  <data name="AddEvent_Val_AddressLength" xml:space="preserve"><value>The address can be up to 300 characters long.</value></data>
+  <data name="AddEvent_Val_DescriptionLength" xml:space="preserve"><value>The description must be 50 to 3000 characters long.</value></data>
+  <data name="AddEvent_Val_UrlLength" xml:space="preserve"><value>The link can be up to 500 characters long.</value></data>
+  <data name="AddEvent_Val_Https" xml:space="preserve"><value>The link must start with https://</value></data>
+  <data name="AddEvent_Val_OrganizerLength" xml:space="preserve"><value>The name must be 2 to 100 characters long.</value></data>
+  <data name="AddEvent_Val_PhoneLength" xml:space="preserve"><value>The phone can be up to 30 characters long.</value></data>
+  <data name="AddEvent_Val_StartInPast" xml:space="preserve"><value>The start date cannot be before today.</value></data>
+  <data name="AddEvent_Val_StartTooFar" xml:space="preserve"><value>The start date can be at most 12 months ahead.</value></data>
+  <data name="AddEvent_Val_EndBeforeStart" xml:space="preserve"><value>The end date cannot be before the start date.</value></data>
+  <data name="AddEvent_Val_PeriodTooLong" xml:space="preserve"><value>The period can be at most {0} days. Submit the separate dates separately.</value></data>
+  <data name="AddEvent_Val_VenueRequired" xml:space="preserve"><value>Choose a venue from the list or tick “The venue is not in the list”.</value></data>
+  <data name="AddEvent_Val_VenueNotFound" xml:space="preserve"><value>There is no such venue in the list. Choose from the suggestions or tick “The venue is not in the list”.</value></data>
+  <data name="AddEvent_Val_Consent" xml:space="preserve"><value>You need to confirm this to submit the event.</value></data>
+  <data name="AddEvent_Val_ImageRequired" xml:space="preserve"><value>Choose an image.</value></data>
+  <data name="AddEvent_Val_ImageTooLarge" xml:space="preserve"><value>The image is larger than 10 MB.</value></data>
+  <data name="AddEvent_Val_ImageType" xml:space="preserve"><value>The image must be JPEG, PNG or WebP.</value></data>
+  <data name="AddEvent_Val_ImageTooSmall" xml:space="preserve"><value>The image must be at least 800×450 pixels.</value></data>
+  <data name="AddEvent_Val_ImageFailed" xml:space="preserve"><value>The image could not be saved. Please try again.</value></data>
 </root>

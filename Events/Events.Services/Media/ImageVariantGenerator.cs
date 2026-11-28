@@ -35,6 +35,21 @@ public sealed class ImageVariantGenerator
     // Only the first frame is decoded, so animated GIFs become still images (GS-REQ-009, 9.1.3).
     private static readonly DecoderOptions FirstFrameOnly = new() { MaxFrames = 1, Configuration = AcceptedFormats };
 
+    // Width and height read from the header with the same four decoders; null when the content is not such an image.
+    // Used by the organizer form for its own minimum size (GS-REQ-011, 11.2).
+    public static Size? TryGetSize(byte[] content)
+    {
+        try
+        {
+            var info = Image.Identify(FirstFrameOnly, content);
+            return new Size(info.Width, info.Height);
+        }
+        catch (Exception ex) when (ex is ImageFormatException or NotSupportedException)
+        {
+            return null;
+        }
+    }
+
     // requireMinimumSize: true for the Excel import; false for the admin upload, which keeps its current rules.
     public ImageVariantResult Generate(byte[] content, bool requireMinimumSize)
     {

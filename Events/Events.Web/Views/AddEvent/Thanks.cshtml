@@ -1,0 +1,17 @@
+@model Events.Models.Entities.EventSubmission
+@using Events.Web.Resources
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResources> Localizer
+
+@* "Thank you" page after sending (GS-REQ-011, 11.5.1). Title and noindex are set in AddEventController.Thanks. *@
+
+<div class="container py-5">
+    <div class="gs-narrow">
+        <h1 class="gs-h1 mb-3">@Localizer["AddEvent_ThanksHeading"]</h1>
+        <p class="gs-add-event-intro">@Localizer["AddEvent_ThanksText", Model.Name, ViewData["Email"] ?? string.Empty]</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+            <a class="gs-btn gs-btn-secondary" asp-controller="AddEvent" asp-action="Index">@Localizer["AddEvent_AddAnother"]</a>
+            <a class="gs-btn gs-btn-secondary" asp-controller="Home" asp-action="Index">@Localizer["AddEvent_BackHome"]</a>
+        </div>
+    </div>
+</div>

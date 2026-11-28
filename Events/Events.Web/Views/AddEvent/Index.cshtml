@@ -1,0 +1,230 @@
+@model Events.Web.Models.AddEvent.AddEventPageViewModel
+@using Events.Services.Time
+@using Events.Web.Models.AddEvent
+@using Events.Web.Resources
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResources> Localizer
+@inject ISofiaClock Clock
+
+@* Organizer "Add event" form (GS-REQ-011, 11.1-11.3). Title and noindex are set in AddEventController. *@
+@{
+    var returnUrl = Url.Action("Index", "AddEvent");
+    var today = Clock.Today;
+}
+
+<div class="container py-5">
+    <div class="gs-narrow">
+        <h1 class="gs-h1 mb-3">@Localizer["AddEvent_Heading"]</h1>
+        <p class="gs-add-event-intro mb-4">@Localizer["AddEvent_Intro"]</p>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success" role="status">@TempData["SuccessMessage"]</div>
+        }
+
+        @switch (Model.State)
+        {
+            case AddEventPageState.Guest:
+                <p>@Localizer["AddEvent_GuestText"]</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="gs-btn gs-btn-primary" asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@returnUrl">@Localizer["AddEvent_Login"]</a>
+                    <a class="gs-btn gs-btn-secondary" asp-area="Identity" asp-page="/Account/Register" asp-route-returnUrl="@returnUrl">@Localizer["AddEvent_Register"]</a>
+                </div>
+                break;
+
+            case AddEventPageState.EmailNotConfirmed:
+                <p>@Localizer["AddEvent_EmailNotConfirmedText"]</p>
+                <form asp-controller="AddEvent" asp-action="ResendConfirmation" method="post">
+                    <button type="submit" class="gs-btn gs-btn-primary">@Localizer["AddEvent_ResendConfirmation"]</button>
+                </form>
+                break;
+
+            case AddEventPageState.Locked:
+                <div class="alert alert-warning" role="alert">@Localizer["AddEvent_LockedText"]</div>
+                break;
+
+            default:
+                <form asp-controller="AddEvent" asp-action="Index" method="post" enctype="multipart/form-data" id="addEventForm" novalidate>
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                    <p class="small gs-muted-text">@Localizer["AddEvent_RequiredNote"]</p>
+
+                    <fieldset class="mb-4">
+                        <legend class="gs-h2 mb-3">@Localizer["AddEvent_EventSection"]</legend>
+
+                        <div class="mb-3">
+                            <label asp-for="Form.Name" class="form-label">@Localizer["AddEvent_Name"] *</label>
+                            <input asp-for="Form.Name" class="form-control" maxlength="150" aria-required="true" />
+                            <span asp-validation-for="Form.Name" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Form.CategoryId" class="form-label">@Localizer["AddEvent_Category"] *</label>
+                                <select asp-for="Form.CategoryId" asp-items="Model.Categories" class="form-select" id="addEventCategory" aria-required="true">
+                                    <option value="">@Localizer["AddEvent_Choose"]</option>
+                                </select>
+                                <span asp-validation-for="Form.CategoryId" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Form.SubCategoryId" class="form-label">@Localizer["AddEvent_SubCategory"]</label>
+                                <select asp-for="Form.SubCategoryId" class="form-select" id="addEventSubCategory">
+                                    <option value="">@Localizer["AddEvent_Choose"]</option>
+                                    @foreach (var subCategory in Model.SubCategories)
+                                    {
+                                        <option value="@subCategory.Id" data-category-id="@subCategory.CategoryId"
+                                                selected="@(Model.Form.SubCategoryId == subCategory.Id)">@subCategory.Name</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Form.StartDate" class="form-label">@Localizer["AddEvent_StartDate"] *</label>
+                                <input asp-for="Form.StartDate" type="date" class="form-control" id="addEventStartDate" aria-required="true"
+                                       min="@today.ToString("yyyy-MM-dd")" max="@today.AddMonths(AddEventFormModel.MaxMonthsAhead).ToString("yyyy-MM-dd")" />
+                                <span asp-validation-for="Form.StartDate" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Form.StartTime" class="form-label">@Localizer["AddEvent_StartTime"]</label>
+                                <input asp-for="Form.StartTime" type="time" class="form-control" id="addEventStartTime" />
+                                <div class="form-check mt-1">
+                                    <input asp-for="Form.TimeUnknown" class="form-check-input" id="addEventTimeUnknown" />
+                                    <label asp-for="Form.TimeUnknown" class="form-check-label small" for="addEventTimeUnknown">@Localizer["AddEvent_TimeUnknown"]</label>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Form.EndDate" class="form-label">@Localizer["AddEvent_EndDate"]</label>
+                                <input asp-for="Form.EndDate" type="date" class="form-control" id="addEventEndDate"
+                                       min="@today.ToString("yyyy-MM-dd")" />
+                                <div class="form-text">@Localizer["AddEvent_EndDateHint", AddEventFormModel.MaxPeriodDays]</div>
+                                <span asp-validation-for="Form.EndDate" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Form.VenueName" class="form-label">@Localizer["AddEvent_Venue"] *</label>
+                            <input asp-for="Form.VenueName" class="form-control" list="addEventVenues" id="addEventVenueName" autocomplete="off" />
+                            <datalist id="addEventVenues">
+                                @foreach (var venueName in Model.VenueNames)
+                                {
+                                    <option value="@venueName"></option>
+                                }
+                            </datalist>
+                            <span asp-validation-for="Form.VenueName" class="text-danger small"></span>
+                            <div class="form-check mt-1">
+                                <input asp-for="Form.VenueNotListed" class="form-check-input" id="addEventVenueNotListed" />
+                                <label class="form-check-label small" for="addEventVenueNotListed">@Localizer["AddEvent_VenueNotListed"]</label>
+                            </div>
+                        </div>
+
+                        <div class="row" id="addEventNewVenue" hidden="@(!Model.Form.VenueNotListed)">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Form.NewVenueName" class="form-label">@Localizer["AddEvent_NewVenueName"] *</label>
+                                <input asp-for="Form.NewVenueName" class="form-control" maxlength="200" />
+                                <span asp-validation-for="Form.NewVenueName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Form.NewVenueAddress" class="form-label">@Localizer["AddEvent_NewVenueAddress"] *</label>
+                                <input asp-for="Form.NewVenueAddress" class="form-control" maxlength="300" />
+                                <span asp-validation-for="Form.NewVenueAddress" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Form.Description" class="form-label">@Localizer["AddEvent_Description"] *</label>
+                            <textarea asp-for="Form.Description" class="form-control" rows="8" maxlength="3000" aria-required="true"></textarea>
+                            <div class="form-text">@Localizer["AddEvent_DescriptionHint"]</div>
+                            <span asp-validation-for="Form.Description" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <span class="form-label d-block" id="addEventImageLabel">@Localizer["AddEvent_Image"] *</span>
+                            <input type="hidden" asp-for="Form.StoredImageUrl" id="addEventStoredImage" />
+                            <div class="gs-dropzone" id="addEventDropZone" aria-labelledby="addEventImageLabel">
+                                <img id="addEventImagePreview" class="gs-dropzone-preview" alt=""
+                                     src="@Model.Form.StoredImageUrl" hidden="@string.IsNullOrEmpty(Model.Form.StoredImageUrl)" />
+                                <p class="mb-2 small">@Localizer["AddEvent_ImageHint"]</p>
+                                <input type="file" name="Form.Image" id="addEventImage" class="visually-hidden"
+                                       accept="image/jpeg,image/png,image/webp" tabindex="-1"
+                                       data-msg-required="@Localizer["AddEvent_Val_ImageRequired"]"
+                                       data-msg-too-large="@Localizer["AddEvent_Val_ImageTooLarge"]"
+                                       data-msg-type="@Localizer["AddEvent_Val_ImageType"]"
+                                       data-msg-too-small="@Localizer["AddEvent_Val_ImageTooSmall"]" />
+                                <button type="button" class="gs-btn gs-btn-secondary" id="addEventChooseImage">@Localizer["AddEvent_ChooseImage"]</button>
+                                <p class="small mt-2 mb-0" id="addEventImageName"></p>
+                            </div>
+                            <span asp-validation-for="Form.Image" class="text-danger small" id="addEventImageError"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Form.TicketUrl" class="form-label">@Localizer["AddEvent_TicketUrl"]</label>
+                            <input asp-for="Form.TicketUrl" type="url" class="form-control" placeholder="https://" maxlength="500" />
+                            <span asp-validation-for="Form.TicketUrl" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input asp-for="Form.IsFree" class="form-check-input" />
+                            <label asp-for="Form.IsFree" class="form-check-label">@Localizer["AddEvent_IsFree"]</label>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Form.NameEn" class="form-label">@Localizer["AddEvent_NameEn"]</label>
+                            <input asp-for="Form.NameEn" class="form-control" maxlength="150" />
+                            <span asp-validation-for="Form.NameEn" class="text-danger small"></span>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="mb-4">
+                        <legend class="gs-h2 mb-1">@Localizer["AddEvent_OrganizerSection"]</legend>
+                        <p class="small gs-muted-text mb-3">@Localizer["AddEvent_OrganizerNote"]</p>
+
+                        <div class="mb-3">
+                            <label asp-for="Form.OrganizerName" class="form-label">@Localizer["AddEvent_OrganizerName"] *</label>
+                            <input asp-for="Form.OrganizerName" class="form-control" maxlength="100" aria-required="true" />
+                            <span asp-validation-for="Form.OrganizerName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <span class="form-label d-block">@Localizer["AddEvent_OrganizerEmail"]</span>
+                            <p class="mb-0">@User.Identity?.Name</p>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Form.OrganizerPhone" class="form-label">@Localizer["AddEvent_OrganizerPhone"]</label>
+                                <input asp-for="Form.OrganizerPhone" type="tel" class="form-control" maxlength="30" />
+                                <span asp-validation-for="Form.OrganizerPhone" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Form.OrganizerWebsite" class="form-label">@Localizer["AddEvent_OrganizerWebsite"]</label>
+                                <input asp-for="Form.OrganizerWebsite" type="url" class="form-control" placeholder="https://" maxlength="500" />
+                                <span asp-validation-for="Form.OrganizerWebsite" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input asp-for="Form.Consent" class="form-check-input" id="addEventConsent"
+                                   data-msg-consent="@Localizer["AddEvent_Val_Consent"]" />
+                            <label class="form-check-label" for="addEventConsent">
+                                @Localizer["AddEvent_ConsentBefore"]
+                                <a asp-area="" asp-controller="Home" asp-action="Privacy" target="_blank" rel="noopener">@Localizer["AddEvent_ConsentLink"]</a>
+                            </label>
+                            <span asp-validation-for="Form.Consent" class="text-danger small d-block"></span>
+                        </div>
+                    </fieldset>
+
+                    <button type="submit" class="gs-btn gs-btn-primary">@Localizer["AddEvent_Submit"]</button>
+                </form>
+                break;
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @if (Model.State == AddEventPageState.Form)
+    {
+        <partial name="_ValidationScriptsPartial" />
+        <script src="~/js/gs-add-event.js" asp-append-version="true"></script>
+    }
+}
