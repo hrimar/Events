@@ -5,7 +5,10 @@
 <!-- Saved Events (authenticated users with saved events only) -->
 @if((User.Identity?.IsAuthenticated ?? false) && Model.SavedSection.Events.Any())
 {
-    @await Html.PartialAsync("_EventsSection", Model.SavedSection)
+    @* Target of "My events" in the profile menu (GS-REQ-011) *@
+    <div id="saved-events">
+        @await Html.PartialAsync("_EventsSection", Model.SavedSection)
+    </div>
 }
 
 <!-- Recommended Events (authenticated users with saved events that match upcoming events) -->
