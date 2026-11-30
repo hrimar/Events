@@ -34,7 +34,22 @@ public class SubmittedEventDetailsViewModel
 
     public List<VenueOption> Venues { get; set; } = new();
 
+    // Tags for the published events (up to 3, as in Create Event).
+    public List<TagOption> Tags { get; set; } = new();
+
+    public List<int> SelectedTagIds { get; set; } = new();
+
     public bool IsEditable => Submission.Status == EventSubmissionStatus.Pending;
+
+    // Ready-made rejection reasons (11.6.5): resource key -> label in the admin. The organizer gets the text in the
+    // language of the form.
+    public static readonly IReadOnlyDictionary<string, string> RejectionReasons = new Dictionary<string, string>
+    {
+        ["RejectReason_NotInSofia"] = "Not in Sofia",
+        ["RejectReason_MissingInfo"] = "Missing information",
+        ["RejectReason_Duplicate"] = "Duplicates an existing event",
+        ["RejectReason_Rules"] = "Does not follow the rules"
+    };
 }
 
 public sealed record VenueOption(int Id, string Name);

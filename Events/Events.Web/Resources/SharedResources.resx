@@ -2692,4 +2692,32 @@
   <data name="MyEvents_Reason" xml:space="preserve">
     <value>Причина: {0}</value>
   </data>
+  <!-- GS-REQ-011: review e-mails and rejection reasons -->
+  <data name="Email_SubmissionPublished_Subject" xml:space="preserve">
+    <value>Събитието ти е публикувано: „{0}“</value>
+  </data>
+  <data name="Email_SubmissionPublished_Text" xml:space="preserve">
+    <value>Събитието „{0}“ вече е публикувано в Go Sofia. Благодарим ти!</value>
+  </data>
+  <data name="Email_SubmissionPublished_Link" xml:space="preserve">
+    <value>Виж събитието</value>
+  </data>
+  <data name="Email_SubmissionRejected_Subject" xml:space="preserve">
+    <value>Събитието ти не е публикувано: „{0}“</value>
+  </data>
+  <data name="Email_SubmissionRejected_Text" xml:space="preserve">
+    <value>Прегледахме събитието „{0}“ и за съжаление не можем да го публикуваме.</value>
+  </data>
+  <data name="RejectReason_NotInSofia" xml:space="preserve">
+    <value>Не е в София.</value>
+  </data>
+  <data name="RejectReason_MissingInfo" xml:space="preserve">
+    <value>Липсва информация.</value>
+  </data>
+  <data name="RejectReason_Duplicate" xml:space="preserve">
+    <value>Дублира съществуващо събитие.</value>
+  </data>
+  <data name="RejectReason_Rules" xml:space="preserve">
+    <value>Не отговаря на правилата.</value>
+  </data>
 </root>

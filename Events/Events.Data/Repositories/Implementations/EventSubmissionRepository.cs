@@ -76,4 +76,38 @@ public class EventSubmissionRepository : IEventSubmissionRepository
     {
         await _context.SaveChangesAsync(cancellationToken);
     }
+
+    public async Task SaveApprovalAsync(EventSubmission submission, IReadOnlyList<Event> events, CancellationToken cancellationToken = default)
+    {
+        // The SQL Server retry policy (EnableRetryOnFailure) allows an own transaction only inside its execution strategy.
+        var strategy = _context.Database.CreateExecutionStrategy();
+        await strategy.ExecuteAsync(async () =>
+        {
+            await using var transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
+
+            _context.Events.AddRange(events);
+            await _context.SaveChangesAsync(cancellationToken);
+
+            submission.PublishedEventId = events[0].Id;
+            await _context.SaveChangesAsync(cancellationToken);
+
+            await transaction.CommitAsync(cancellationToken);
+        });
+    }
+
+    public async Task<int> CountOthersUsingImageAsync(string imageUrl, int excludedSubmissionId, CancellationToken cancellationToken = default)
+    {
+        return await _context.EventSubmissions
+            .AsNoTracking()
+            .CountAsync(s => s.Id != excludedSubmissionId && s.ImageUrl == imageUrl &&
+                             (s.Status == EventSubmissionStatus.Pending || s.Status == EventSubmissionStatus.Approved), cancellationToken);
+    }
+
+    public async Task<int> DeleteRejectedReviewedBeforeAsync(DateTime cutoffUtc, CancellationToken cancellationToken = default)
+    {
+        return await _context.EventSubmissions
+            .Where(s => (s.Status == EventSubmissionStatus.Rejected || s.Status == EventSubmissionStatus.Spam) &&
+                        s.ReviewedAtUtc < cutoffUtc)
+            .ExecuteDeleteAsync(cancellationToken);
+    }
 }

@@ -27,4 +27,15 @@ public interface IEventSubmissionRepository
 
     // Persists changes made to submissions loaded through GetForUpdateAsync.
     Task SaveChangesAsync(CancellationToken cancellationToken = default);
+
+    // Approval in one transaction (GS-REQ-011, 11.6.4): adds the events (with a new venue and tags when set on them),
+    // then links the first one to the tracked submission and saves its changes. Nothing is saved when a step fails.
+    Task SaveApprovalAsync(EventSubmission submission, IReadOnlyList<Event> events, CancellationToken cancellationToken = default);
+
+    // Submissions other than the given one that are not rejected or spam and use the image (shared files, stored by
+    // content, GS-REQ-009, 9.1.6).
+    Task<int> CountOthersUsingImageAsync(string imageUrl, int excludedSubmissionId, CancellationToken cancellationToken = default);
+
+    // Deletes rejected and spam submissions reviewed before the cutoff (11.7: after 90 days). Returns the number deleted.
+    Task<int> DeleteRejectedReviewedBeforeAsync(DateTime cutoffUtc, CancellationToken cancellationToken = default);
 }

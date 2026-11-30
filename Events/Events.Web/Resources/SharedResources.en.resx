@@ -1006,4 +1006,15 @@
   <data name="MyEvents_StatusRejected" xml:space="preserve"><value>Rejected</value></data>
   <data name="MyEvents_ViewEvent" xml:space="preserve"><value>View the event</value></data>
   <data name="MyEvents_Reason" xml:space="preserve"><value>Reason: {0}</value></data>
+
+  <!-- GS-REQ-011: review e-mails and rejection reasons -->
+  <data name="Email_SubmissionPublished_Subject" xml:space="preserve"><value>Your event is published: “{0}”</value></data>
+  <data name="Email_SubmissionPublished_Text" xml:space="preserve"><value>The event “{0}” is now published on Go Sofia. Thank you!</value></data>
+  <data name="Email_SubmissionPublished_Link" xml:space="preserve"><value>View the event</value></data>
+  <data name="Email_SubmissionRejected_Subject" xml:space="preserve"><value>Your event was not published: “{0}”</value></data>
+  <data name="Email_SubmissionRejected_Text" xml:space="preserve"><value>We reviewed the event “{0}” and unfortunately we cannot publish it.</value></data>
+  <data name="RejectReason_NotInSofia" xml:space="preserve"><value>It is not in Sofia.</value></data>
+  <data name="RejectReason_MissingInfo" xml:space="preserve"><value>Information is missing.</value></data>
+  <data name="RejectReason_Duplicate" xml:space="preserve"><value>It duplicates an existing event.</value></data>
+  <data name="RejectReason_Rules" xml:space="preserve"><value>It does not follow the rules.</value></data>
 </root>

@@ -32,4 +32,19 @@ public interface IEventSubmissionService
 
     // Events on the same days with the same normalized title, or at the same venue (11.6.3, simplified with the user).
     Task<List<Event>> FindPossibleDuplicatesAsync(EventSubmission submission);
+
+    // "Approve & publish" (11.6.4): one published event per day with Source = OrganizerForm, the chosen venue or a new one
+    // from the typed name and address, and the chosen tags. Returns the id of the first event. Throws
+    // InvalidOperationException when the submission is not pending or has no venue.
+    Task<int> ApproveAsync(int id, string reviewerId, string reviewerName, IReadOnlyCollection<int> tagIds);
+
+    // "Reject" with an optional reason, or "Spam" without one (11.6.5, 11.6.6). Throws InvalidOperationException when the
+    // submission is not pending.
+    Task RejectAsync(int id, string reviewerId, string reviewerName, string? reason, bool isSpam);
+
+    // True when another event or a pending/approved submission uses the same stored image, so it must not be deleted.
+    Task<bool> IsImageUsedElsewhereAsync(EventSubmission submission);
+
+    // Deletes rejected and spam submissions reviewed more than 90 days ago (11.7). Returns the number deleted.
+    Task<int> DeleteExpiredRejectedAsync();
 }

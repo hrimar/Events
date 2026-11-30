@@ -44,6 +44,36 @@ public sealed class EventSubmissionNotifier : IEventSubmissionNotifier
         await SendSafelyAsync(_adminEmail, BuildAdminNotice(submission), submission.Id);
     }
 
+    public async Task SendPublishedAsync(EventSubmission submission, string organizerEmail, int eventId)
+    {
+        using (new CultureScope(submission.Culture))
+        {
+            var eventUrl = _siteUrlProvider.BuildLanguageUrl(submission.Culture, $"/Events/Details/{eventId}");
+            var body = Paragraph(_localizer["Email_Greeting"]) +
+                Paragraph(_localizer["Email_SubmissionPublished_Text", submission.Name]) +
+                $"<p><a href=\"{Encode(eventUrl)}\">{Encode(_localizer["Email_SubmissionPublished_Link"])}</a></p>";
+            var content = new EmailMessageContent(_localizer["Email_SubmissionPublished_Subject", submission.Name], body);
+
+            await SendSafelyAsync(organizerEmail, content, submission.Id);
+        }
+    }
+
+    public async Task SendRejectedAsync(EventSubmission submission, string organizerEmail)
+    {
+        using (new CultureScope(submission.Culture))
+        {
+            var body = Paragraph(_localizer["Email_Greeting"]) + Paragraph(_localizer["Email_SubmissionRejected_Text", submission.Name]);
+            if (!string.IsNullOrWhiteSpace(submission.RejectionReason))
+            {
+                body += Paragraph(_localizer["MyEvents_Reason", submission.RejectionReason]);
+            }
+
+            var content = new EmailMessageContent(_localizer["Email_SubmissionRejected_Subject", submission.Name], body);
+
+            await SendSafelyAsync(organizerEmail, content, submission.Id);
+        }
+    }
+
     // Same text as the "Thank you" page and a summary of the sent data, in the language of the form (11.5.2).
     private EmailMessageContent BuildReceived(EventSubmission submission, string organizerEmail)
     {
