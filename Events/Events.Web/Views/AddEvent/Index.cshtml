@@ -104,19 +104,21 @@
 
                         <div class="mb-3">
                             <label asp-for="Form.VenueId" class="form-label">@Localizer["AddEvent_Venue"] *</label>
-                            <select asp-for="Form.VenueId" class="form-select" id="addEventVenue" aria-required="true"
-                                    data-other-venue="@AddEventFormModel.OtherVenueId">
+                            <select asp-for="Form.VenueId" class="form-select" id="addEventVenue" aria-required="true" disabled="@Model.Form.OtherVenue">
                                 <option value="">@Localizer["AddEvent_VenueChoose"]</option>
                                 @foreach (var venue in Model.Venues)
                                 {
                                     <option value="@venue.Value">@venue.Text</option>
                                 }
-                                <option value="@AddEventFormModel.OtherVenueId">@Localizer["AddEvent_VenueOther"]</option>
                             </select>
                             <span asp-validation-for="Form.VenueId" class="text-danger small"></span>
+                            <div class="form-check mt-1">
+                                <input asp-for="Form.OtherVenue" class="form-check-input" id="addEventOtherVenue" />
+                                <label class="form-check-label small" for="addEventOtherVenue">@Localizer["AddEvent_VenueOther"]</label>
+                            </div>
                         </div>
 
-                        <div class="mb-3" id="addEventVenueTextGroup" hidden="@(!Model.Form.IsOtherVenue)">
+                        <div class="mb-3" id="addEventVenueTextGroup" hidden="@(!Model.Form.OtherVenue)">
                             <label asp-for="Form.VenueText" class="form-label">@Localizer["AddEvent_VenueText"] *</label>
                             <input asp-for="Form.VenueText" class="form-control" maxlength="300" />
                             <div class="form-text">@Localizer["AddEvent_VenueTextHint"]</div>

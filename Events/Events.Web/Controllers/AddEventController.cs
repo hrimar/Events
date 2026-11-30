@@ -116,7 +116,7 @@ public class AddEventController : Controller
             EndDate = form.GetEndDateOrNull(),
             StartTime = form.TimeUnknown ? null : form.StartTime,
             CanonicalVenueId = venueId,
-            VenueText = form.IsOtherVenue ? TrimToNull(form.VenueText) : null,
+            VenueText = form.OtherVenue ? TrimToNull(form.VenueText) : null,
             // Plain text; line breaks are kept and the text is HTML-encoded when the event is created (11.2).
             Description = form.Description.Trim().Replace("\r\n", "\n"),
             ImageUrl = MediaImagePaths.ToUrl(MediaImagePaths.LargeBlobName(imageId)),
@@ -292,7 +292,14 @@ public class AddEventController : Controller
     // Id of the venue picked from the list; null for "Other venue". An error when the id is not a known venue.
     private int? ResolveVenue(AddEventFormModel form, List<CanonicalVenue> venues)
     {
-        if (!form.VenueId.HasValue || form.IsOtherVenue)
+        if (form.OtherVenue)
+        {
+            // The disabled list is not sent, so its "required" error does not apply.
+            ModelState.Remove(FormKey(nameof(AddEventFormModel.VenueId)));
+            return null;
+        }
+
+        if (!form.VenueId.HasValue)
         {
             return null;
         }

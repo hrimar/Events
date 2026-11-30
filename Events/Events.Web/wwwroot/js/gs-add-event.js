@@ -58,12 +58,24 @@
         endDate.min = startDate.value || endDate.min;
     });
 
-    // "Other venue" in the venue list shows the "Name and address" field.
+    // "Other venue" check box: clears and disables the venue list (a disabled field is neither validated nor sent)
+    // and shows the "Name and address" field.
     var venue = document.getElementById('addEventVenue');
+    var otherVenue = document.getElementById('addEventOtherVenue');
     var venueTextGroup = document.getElementById('addEventVenueTextGroup');
 
-    venue.addEventListener('change', function () {
-        venueTextGroup.hidden = venue.value !== venue.dataset.otherVenue;
+    otherVenue.addEventListener('change', function () {
+        if (otherVenue.checked) {
+            // Also hides a "choose a venue" message shown before.
+            venue.value = '';
+            venue.classList.remove('input-validation-error');
+            var venueMessage = document.querySelector('[data-valmsg-for="' + venue.name + '"]');
+            if (venueMessage) {
+                venueMessage.textContent = '';
+            }
+        }
+        venue.disabled = otherVenue.checked;
+        venueTextGroup.hidden = !otherVenue.checked;
     });
 
     // Image: button or drag & drop, checked here before sending, preview of the chosen file.

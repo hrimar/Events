@@ -9,9 +9,6 @@ public class AddEventFormModel
     public const int MaxPeriodDays = 7;
     public const int MaxMonthsAhead = 12;
 
-    // Value of "Other venue" in the venue list (venue ids start from 1).
-    public const int OtherVenueId = 0;
-
     private const string HttpsPattern = @"^https://\S+$";
 
     [Required(ErrorMessage = "AddEvent_Val_Required")]
@@ -39,15 +36,16 @@ public class AddEventFormModel
     [DataType(DataType.Date)]
     public DateTime? EndDate { get; set; }
 
-    // Venue picked from the list, or OtherVenueId when the organizer types the venue name and address.
+    // Venue picked from the list; not required (and not sent, the list is disabled) with "Other venue".
     [Required(ErrorMessage = "AddEvent_Val_VenueRequired")]
     public int? VenueId { get; set; }
+
+    // "Other venue (enter name and address)" check box below the list: VenueText is used instead of VenueId.
+    public bool OtherVenue { get; set; }
 
     // Venue name and address in one text (like the event location), used only with "Other venue".
     [StringLength(300, ErrorMessage = "AddEvent_Val_VenueLength")]
     public string? VenueText { get; set; }
-
-    public bool IsOtherVenue => VenueId == OtherVenueId;
 
     [Required(ErrorMessage = "AddEvent_Val_Required")]
     [StringLength(3000, MinimumLength = 50, ErrorMessage = "AddEvent_Val_DescriptionLength")]
@@ -99,7 +97,7 @@ public class AddEventFormModel
                 errors.Add(new(nameof(EndDate), "AddEvent_Val_PeriodTooLong", MaxPeriodDays));
         }
 
-        if (IsOtherVenue && string.IsNullOrWhiteSpace(VenueText))
+        if (OtherVenue && string.IsNullOrWhiteSpace(VenueText))
             errors.Add(new(nameof(VenueText), "AddEvent_Val_Required"));
 
         if (!Consent)
