@@ -934,11 +934,12 @@
   <data name="AddEvent_TimeUnknown" xml:space="preserve"><value>The time is not known yet</value></data>
   <data name="AddEvent_EndDate" xml:space="preserve"><value>End date</value></data>
   <data name="AddEvent_EndDateHint" xml:space="preserve"><value>Only for events on several consecutive days (up to {0} days). If the performances are on separate days, submit each date separately.</value></data>
-  <data name="AddEvent_Venue" xml:space="preserve"><value>Venue</value></data>
-  <data name="AddEvent_VenueNotListed" xml:space="preserve"><value>The venue is not in the list</value></data>
-  <data name="AddEvent_NewVenueName" xml:space="preserve"><value>Venue name</value></data>
-  <data name="AddEvent_NewVenueAddress" xml:space="preserve"><value>Address</value></data>
-  <data name="AddEvent_Description" xml:space="preserve"><value>Description</value></data>
+  <data name="AddEvent_Venue" xml:space="preserve"><value>Venue and address</value></data>
+  <data name="AddEvent_VenueChoose" xml:space="preserve"><value>Choose from the list</value></data>
+  <data name="AddEvent_VenueOther" xml:space="preserve"><value>Other venue (enter name and address)</value></data>
+  <data name="AddEvent_VenueText" xml:space="preserve"><value>Name and address</value></data>
+  <data name="AddEvent_VenueTextHint" xml:space="preserve"><value>For example: Ivan Vazov National Theatre — Main stage, 5 Dyakon Ignatiy St.</value></data>
+  <data name="AddEvent_Description" xml:space="preserve"><value>Event description</value></data>
   <data name="AddEvent_DescriptionHint" xml:space="preserve"><value>50 to 3000 characters, plain text. Line breaks are kept.</value></data>
   <data name="AddEvent_Image" xml:space="preserve"><value>Image</value></data>
   <data name="AddEvent_ImageHint" xml:space="preserve"><value>JPEG, PNG or WebP, up to 10 MB, at least 800×450 pixels. You can drop it here.</value></data>
@@ -963,8 +964,7 @@
   <data name="AddEvent_Val_Required" xml:space="preserve"><value>This field is required.</value></data>
   <data name="AddEvent_Val_NameLength" xml:space="preserve"><value>The title must be 5 to 150 characters long.</value></data>
   <data name="AddEvent_Val_NameEnLength" xml:space="preserve"><value>The English title can be up to 150 characters long.</value></data>
-  <data name="AddEvent_Val_VenueLength" xml:space="preserve"><value>The venue name can be up to 200 characters long.</value></data>
-  <data name="AddEvent_Val_AddressLength" xml:space="preserve"><value>The address can be up to 300 characters long.</value></data>
+  <data name="AddEvent_Val_VenueLength" xml:space="preserve"><value>The name and address can be up to 300 characters long.</value></data>
   <data name="AddEvent_Val_DescriptionLength" xml:space="preserve"><value>The description must be 50 to 3000 characters long.</value></data>
   <data name="AddEvent_Val_UrlLength" xml:space="preserve"><value>The link can be up to 500 characters long.</value></data>
   <data name="AddEvent_Val_Https" xml:space="preserve"><value>The link must start with https://</value></data>
@@ -974,8 +974,8 @@
   <data name="AddEvent_Val_StartTooFar" xml:space="preserve"><value>The start date can be at most 12 months ahead.</value></data>
   <data name="AddEvent_Val_EndBeforeStart" xml:space="preserve"><value>The end date cannot be before the start date.</value></data>
   <data name="AddEvent_Val_PeriodTooLong" xml:space="preserve"><value>The period can be at most {0} days. Submit the separate dates separately.</value></data>
-  <data name="AddEvent_Val_VenueRequired" xml:space="preserve"><value>Choose a venue from the list or tick “The venue is not in the list”.</value></data>
-  <data name="AddEvent_Val_VenueNotFound" xml:space="preserve"><value>There is no such venue in the list. Choose from the suggestions or tick “The venue is not in the list”.</value></data>
+  <data name="AddEvent_Val_VenueRequired" xml:space="preserve"><value>Choose a venue from the list or “Other venue”.</value></data>
+  <data name="AddEvent_Val_VenueNotFound" xml:space="preserve"><value>There is no such venue in the list. Please choose again.</value></data>
   <data name="AddEvent_Val_Consent" xml:space="preserve"><value>You need to confirm this to submit the event.</value></data>
   <data name="AddEvent_Val_ImageRequired" xml:space="preserve"><value>Choose an image.</value></data>
   <data name="AddEvent_Val_ImageTooLarge" xml:space="preserve"><value>The image is larger than 10 MB.</value></data>

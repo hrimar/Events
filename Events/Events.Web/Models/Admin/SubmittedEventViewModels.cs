@@ -78,14 +78,11 @@ public class SubmittedEventForm
     [DataType(DataType.Time)]
     public TimeSpan? StartTime { get; set; }
 
-    // Existing venue; when empty, the new venue name and address are used on approval.
+    // Existing venue; when empty, the venue text becomes the event location, mapped later in Venues - Unmapped.
     public int? CanonicalVenueId { get; set; }
 
-    [StringLength(200)]
-    public string? NewVenueName { get; set; }
-
     [StringLength(300)]
-    public string? NewVenueAddress { get; set; }
+    public string? VenueText { get; set; }
 
     [Required]
     [StringLength(3000)]
@@ -116,8 +113,7 @@ public class SubmittedEventForm
         EndDate = submission.EndDate,
         StartTime = submission.StartTime,
         CanonicalVenueId = submission.CanonicalVenueId,
-        NewVenueName = submission.NewVenueName,
-        NewVenueAddress = submission.NewVenueAddress,
+        VenueText = submission.VenueText,
         Description = submission.Description,
         TicketUrl = submission.TicketUrl,
         IsFree = submission.IsFree,
@@ -137,8 +133,8 @@ public class SubmittedEventForm
                 yield return (nameof(EndDate), $"The period can be at most {MaxPeriodDays} days (one event is created per day).");
         }
 
-        if (!CanonicalVenueId.HasValue && (string.IsNullOrWhiteSpace(NewVenueName) || string.IsNullOrWhiteSpace(NewVenueAddress)))
-            yield return (nameof(CanonicalVenueId), "Choose a venue, or enter the name and address of a new one.");
+        if (!CanonicalVenueId.HasValue && string.IsNullOrWhiteSpace(VenueText))
+            yield return (nameof(CanonicalVenueId), "Choose a venue, or enter the venue name and address.");
     }
 
     // Copies the edited values to the tracked submission.
@@ -151,8 +147,7 @@ public class SubmittedEventForm
         submission.EndDate = EndDate.HasValue && EndDate.Value.Date > StartDate.Value.Date ? EndDate.Value.Date : null;
         submission.StartTime = StartTime;
         submission.CanonicalVenueId = CanonicalVenueId;
-        submission.NewVenueName = TrimToNull(NewVenueName);
-        submission.NewVenueAddress = TrimToNull(NewVenueAddress);
+        submission.VenueText = TrimToNull(VenueText);
         submission.Description = Description.Trim().Replace("\r\n", "\n");
         submission.TicketUrl = TrimToNull(TicketUrl);
         submission.IsFree = IsFree;

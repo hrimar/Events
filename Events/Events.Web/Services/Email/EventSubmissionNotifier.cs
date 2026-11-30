@@ -107,9 +107,7 @@ public sealed class EventSubmissionNotifier : IEventSubmissionNotifier
     private string BuildSummary(EventSubmission submission)
     {
         var isEnglish = submission.Culture == SiteCultures.English;
-        var venue = submission.CanonicalVenue != null
-            ? submission.CanonicalVenue.LocalizedName(isEnglish)
-            : $"{submission.NewVenueName}, {submission.NewVenueAddress}";
+        var venue = submission.CanonicalVenue?.LocalizedName(isEnglish) ?? submission.VenueText;
         var time = submission.StartTime.HasValue ? submission.StartTime.Value.ToString(@"hh\:mm") : _localizer["AddEvent_TimeUnknown"].Value;
 
         var rows = new List<(string Label, string? Value)>

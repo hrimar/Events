@@ -52,16 +52,14 @@ public class EventSubmission
     // Null when the organizer ticked "the time is not known yet".
     public TimeSpan? StartTime { get; set; }
 
-    // Chosen from the venue list; null when the organizer typed a new venue.
+    // Chosen from the venue list; null when the organizer typed the venue.
     public int? CanonicalVenueId { get; set; }
     public CanonicalVenue? CanonicalVenue { get; set; }
 
-    // Filled only when the venue is not in the list.
-    [MaxLength(200)]
-    public string? NewVenueName { get; set; }
-
+    // Venue name and address in one text, filled only when the venue is not in the list. Without a chosen venue it
+    // becomes the event location, which the admin maps to a venue later (Venues - Unmapped).
     [MaxLength(300)]
-    public string? NewVenueAddress { get; set; }
+    public string? VenueText { get; set; }
 
     // Plain text with line breaks, no HTML; encoded when the event is created.
     [Required]

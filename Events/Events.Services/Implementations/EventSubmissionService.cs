@@ -103,7 +103,7 @@ public class EventSubmissionService : IEventSubmissionService
         if (submission.Status != EventSubmissionStatus.Pending)
             throw new InvalidOperationException("Only a pending submission can be approved.");
 
-        var venue = await GetOrBuildVenueAsync(submission);
+        var venue = await GetChosenVenueAsync(submission);
         var events = BuildEvents(submission, venue, tagIds, _timeProvider.GetUtcNow().UtcDateTime);
 
         submission.Status = EventSubmissionStatus.Approved;
@@ -148,8 +148,9 @@ public class EventSubmissionService : IEventSubmissionService
         submission.ReviewedAtUtc = _timeProvider.GetUtcNow().UtcDateTime;
     }
 
-    // The chosen venue, or a new one from the name and address the organizer typed (11.6.4).
-    private async Task<CanonicalVenue> GetOrBuildVenueAsync(EventSubmission submission)
+    // The venue chosen by the organizer or the admin; null when only the venue text is known. Venues are never created
+    // here: the admin creates them in Venues and maps the event location later (Venues - Unmapped).
+    private async Task<CanonicalVenue?> GetChosenVenueAsync(EventSubmission submission)
     {
         if (submission.CanonicalVenueId.HasValue)
         {
@@ -157,22 +158,14 @@ public class EventSubmissionService : IEventSubmissionService
                 ?? throw new InvalidOperationException("The chosen venue no longer exists.");
         }
 
-        if (string.IsNullOrWhiteSpace(submission.NewVenueName))
-            throw new InvalidOperationException("Choose a venue or enter the name of a new one.");
+        if (string.IsNullOrWhiteSpace(submission.VenueText))
+            throw new InvalidOperationException("Choose a venue or enter the venue name and address.");
 
-        var name = submission.NewVenueName.Trim();
-        return new CanonicalVenue
-        {
-            Name = name,
-            NameEn = CyrillicTransliterator.ToLatin(name),
-            Slug = await _venueService.GenerateUniqueSlugAsync(name),
-            Address = submission.NewVenueAddress?.Trim(),
-            City = DefaultCity
-        };
+        return null;
     }
 
     // One normal event per day of the submission (no EndDate on Event, user decision 28.11.2026).
-    private static List<Event> BuildEvents(EventSubmission submission, CanonicalVenue venue, IReadOnlyCollection<int> tagIds, DateTime utcNow)
+    private static List<Event> BuildEvents(EventSubmission submission, CanonicalVenue? venue, IReadOnlyCollection<int> tagIds, DateTime utcNow)
     {
         var lastDay = submission.EndDate ?? submission.StartDate;
         var events = new List<Event>();
@@ -184,8 +177,9 @@ public class EventSubmissionService : IEventSubmissionService
                 Name = submission.Name,
                 Date = day,
                 StartTime = submission.StartTime,
-                City = string.IsNullOrWhiteSpace(venue.City) ? DefaultCity : venue.City,
-                Location = venue.Name,
+                City = string.IsNullOrWhiteSpace(venue?.City) ? DefaultCity : venue.City,
+                Location = venue?.Name ?? submission.VenueText!.Trim(),
+                CanonicalVenueId = venue?.Id,
                 Description = EncodePlainText(submission.Description),
                 ImageUrl = submission.ImageUrl,
                 ThumbnailUrl = submission.ThumbnailUrl,
@@ -198,12 +192,6 @@ public class EventSubmissionService : IEventSubmissionService
                 CreatedAt = utcNow,
                 UpdatedAt = utcNow
             };
-
-            // A new venue is inserted once, together with the events (same instance on all of them).
-            if (venue.Id == 0)
-                newEvent.CanonicalVenue = venue;
-            else
-                newEvent.CanonicalVenueId = venue.Id;
 
             foreach (var tagId in tagIds.Distinct())
             {

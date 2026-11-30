@@ -58,12 +58,12 @@
         endDate.min = startDate.value || endDate.min;
     });
 
-    // "The venue is not in the list" shows the name and address fields.
-    var venueNotListed = document.getElementById('addEventVenueNotListed');
-    var newVenue = document.getElementById('addEventNewVenue');
+    // "Other venue" in the venue list shows the "Name and address" field.
+    var venue = document.getElementById('addEventVenue');
+    var venueTextGroup = document.getElementById('addEventVenueTextGroup');
 
-    venueNotListed.addEventListener('change', function () {
-        newVenue.hidden = !venueNotListed.checked;
+    venue.addEventListener('change', function () {
+        venueTextGroup.hidden = venue.value !== venue.dataset.otherVenue;
     });
 
     // Image: button or drag & drop, checked here before sending, preview of the chosen file.

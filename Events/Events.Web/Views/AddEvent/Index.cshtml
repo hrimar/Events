@@ -103,32 +103,24 @@
                         </div>
 
                         <div class="mb-3">
-                            <label asp-for="Form.VenueName" class="form-label">@Localizer["AddEvent_Venue"] *</label>
-                            <input asp-for="Form.VenueName" class="form-control" list="addEventVenues" id="addEventVenueName" autocomplete="off" />
-                            <datalist id="addEventVenues">
-                                @foreach (var venueName in Model.VenueNames)
+                            <label asp-for="Form.VenueId" class="form-label">@Localizer["AddEvent_Venue"] *</label>
+                            <select asp-for="Form.VenueId" class="form-select" id="addEventVenue" aria-required="true"
+                                    data-other-venue="@AddEventFormModel.OtherVenueId">
+                                <option value="">@Localizer["AddEvent_VenueChoose"]</option>
+                                @foreach (var venue in Model.Venues)
                                 {
-                                    <option value="@venueName"></option>
+                                    <option value="@venue.Value">@venue.Text</option>
                                 }
-                            </datalist>
-                            <span asp-validation-for="Form.VenueName" class="text-danger small"></span>
-                            <div class="form-check mt-1">
-                                <input asp-for="Form.VenueNotListed" class="form-check-input" id="addEventVenueNotListed" />
-                                <label class="form-check-label small" for="addEventVenueNotListed">@Localizer["AddEvent_VenueNotListed"]</label>
-                            </div>
+                                <option value="@AddEventFormModel.OtherVenueId">@Localizer["AddEvent_VenueOther"]</option>
+                            </select>
+                            <span asp-validation-for="Form.VenueId" class="text-danger small"></span>
                         </div>
 
-                        <div class="row" id="addEventNewVenue" hidden="@(!Model.Form.VenueNotListed)">
-                            <div class="col-md-6 mb-3">
-                                <label asp-for="Form.NewVenueName" class="form-label">@Localizer["AddEvent_NewVenueName"] *</label>
-                                <input asp-for="Form.NewVenueName" class="form-control" maxlength="200" />
-                                <span asp-validation-for="Form.NewVenueName" class="text-danger small"></span>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label asp-for="Form.NewVenueAddress" class="form-label">@Localizer["AddEvent_NewVenueAddress"] *</label>
-                                <input asp-for="Form.NewVenueAddress" class="form-control" maxlength="300" />
-                                <span asp-validation-for="Form.NewVenueAddress" class="text-danger small"></span>
-                            </div>
+                        <div class="mb-3" id="addEventVenueTextGroup" hidden="@(!Model.Form.IsOtherVenue)">
+                            <label asp-for="Form.VenueText" class="form-label">@Localizer["AddEvent_VenueText"] *</label>
+                            <input asp-for="Form.VenueText" class="form-control" maxlength="300" />
+                            <div class="form-text">@Localizer["AddEvent_VenueTextHint"]</div>
+                            <span asp-validation-for="Form.VenueText" class="text-danger small"></span>
                         </div>
 
                         <div class="mb-3">

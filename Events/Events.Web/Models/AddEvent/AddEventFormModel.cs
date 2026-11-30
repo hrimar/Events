@@ -9,6 +9,9 @@ public class AddEventFormModel
     public const int MaxPeriodDays = 7;
     public const int MaxMonthsAhead = 12;
 
+    // Value of "Other venue" in the venue list (venue ids start from 1).
+    public const int OtherVenueId = 0;
+
     private const string HttpsPattern = @"^https://\S+$";
 
     [Required(ErrorMessage = "AddEvent_Val_Required")]
@@ -36,18 +39,15 @@ public class AddEventFormModel
     [DataType(DataType.Date)]
     public DateTime? EndDate { get; set; }
 
-    // Name typed or picked from the venue list (datalist).
-    [StringLength(200, ErrorMessage = "AddEvent_Val_VenueLength")]
-    public string? VenueName { get; set; }
+    // Venue picked from the list, or OtherVenueId when the organizer types the venue name and address.
+    [Required(ErrorMessage = "AddEvent_Val_VenueRequired")]
+    public int? VenueId { get; set; }
 
-    // "The venue is not in the list": NewVenueName and NewVenueAddress are used instead.
-    public bool VenueNotListed { get; set; }
+    // Venue name and address in one text (like the event location), used only with "Other venue".
+    [StringLength(300, ErrorMessage = "AddEvent_Val_VenueLength")]
+    public string? VenueText { get; set; }
 
-    [StringLength(200, ErrorMessage = "AddEvent_Val_VenueLength")]
-    public string? NewVenueName { get; set; }
-
-    [StringLength(300, ErrorMessage = "AddEvent_Val_AddressLength")]
-    public string? NewVenueAddress { get; set; }
+    public bool IsOtherVenue => VenueId == OtherVenueId;
 
     [Required(ErrorMessage = "AddEvent_Val_Required")]
     [StringLength(3000, MinimumLength = 50, ErrorMessage = "AddEvent_Val_DescriptionLength")]
@@ -99,17 +99,8 @@ public class AddEventFormModel
                 errors.Add(new(nameof(EndDate), "AddEvent_Val_PeriodTooLong", MaxPeriodDays));
         }
 
-        if (VenueNotListed)
-        {
-            if (string.IsNullOrWhiteSpace(NewVenueName))
-                errors.Add(new(nameof(NewVenueName), "AddEvent_Val_Required"));
-            if (string.IsNullOrWhiteSpace(NewVenueAddress))
-                errors.Add(new(nameof(NewVenueAddress), "AddEvent_Val_Required"));
-        }
-        else if (string.IsNullOrWhiteSpace(VenueName))
-        {
-            errors.Add(new(nameof(VenueName), "AddEvent_Val_VenueRequired"));
-        }
+        if (IsOtherVenue && string.IsNullOrWhiteSpace(VenueText))
+            errors.Add(new(nameof(VenueText), "AddEvent_Val_Required"));
 
         if (!Consent)
             errors.Add(new(nameof(Consent), "AddEvent_Val_Consent"));

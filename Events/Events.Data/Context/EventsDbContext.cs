@@ -278,8 +278,7 @@ public class EventsDbContext : IdentityDbContext<User>
             entity.Property(s => s.NameEn).HasMaxLength(150);
             entity.Property(s => s.StartDate).HasColumnType("date");
             entity.Property(s => s.EndDate).HasColumnType("date");
-            entity.Property(s => s.NewVenueName).HasMaxLength(200);
-            entity.Property(s => s.NewVenueAddress).HasMaxLength(300);
+            entity.Property(s => s.VenueText).HasMaxLength(300);
             entity.Property(s => s.Description).IsRequired().HasMaxLength(3000);
             entity.Property(s => s.ImageUrl).IsRequired().HasMaxLength(500);
             entity.Property(s => s.ThumbnailUrl).IsRequired().HasMaxLength(500);

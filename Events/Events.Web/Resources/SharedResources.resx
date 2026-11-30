@@ -2487,19 +2487,22 @@
     <value>Само за събития в няколко поредни дни (до {0} дни). Ако представленията са в отделни дни, подай всяка дата поотделно.</value>
   </data>
   <data name="AddEvent_Venue" xml:space="preserve">
-    <value>Място</value>
+    <value>Място и адрес</value>
   </data>
-  <data name="AddEvent_VenueNotListed" xml:space="preserve">
-    <value>Мястото не е в списъка</value>
+  <data name="AddEvent_VenueChoose" xml:space="preserve">
+    <value>Избери от списъка</value>
   </data>
-  <data name="AddEvent_NewVenueName" xml:space="preserve">
-    <value>Име на мястото</value>
+  <data name="AddEvent_VenueOther" xml:space="preserve">
+    <value>Друго място (въведи име и адрес)</value>
   </data>
-  <data name="AddEvent_NewVenueAddress" xml:space="preserve">
-    <value>Адрес</value>
+  <data name="AddEvent_VenueText" xml:space="preserve">
+    <value>Име и адрес</value>
+  </data>
+  <data name="AddEvent_VenueTextHint" xml:space="preserve">
+    <value>Например: Народен театър „Иван Вазов“ — Голяма сцена, ул. „Дякон Игнатий“ 5</value>
   </data>
   <data name="AddEvent_Description" xml:space="preserve">
-    <value>Описание</value>
+    <value>Описание на събитието</value>
   </data>
   <data name="AddEvent_DescriptionHint" xml:space="preserve">
     <value>От 50 до 3000 знака, обикновен текст. Новите редове се запазват.</value>
@@ -2574,10 +2577,7 @@
     <value>Заглавието на английски може да е до 150 знака.</value>
   </data>
   <data name="AddEvent_Val_VenueLength" xml:space="preserve">
-    <value>Името на мястото може да е до 200 знака.</value>
-  </data>
-  <data name="AddEvent_Val_AddressLength" xml:space="preserve">
-    <value>Адресът може да е до 300 знака.</value>
+    <value>Името и адресът може да са до 300 знака.</value>
   </data>
   <data name="AddEvent_Val_DescriptionLength" xml:space="preserve">
     <value>Описанието трябва да е от 50 до 3000 знака.</value>
@@ -2607,10 +2607,10 @@
     <value>Периодът може да е най-много {0} дни. Подай отделните дати поотделно.</value>
   </data>
   <data name="AddEvent_Val_VenueRequired" xml:space="preserve">
-    <value>Избери място от списъка или отметни „Мястото не е в списъка“.</value>
+    <value>Избери място от списъка или „Друго място“.</value>
   </data>
   <data name="AddEvent_Val_VenueNotFound" xml:space="preserve">
-    <value>Няма такова място в списъка. Избери от предложенията или отметни „Мястото не е в списъка“.</value>
+    <value>Няма такова място в списъка. Избери отново.</value>
   </data>
   <data name="AddEvent_Val_Consent" xml:space="preserve">
     <value>Трябва да потвърдиш, за да изпратиш събитието.</value>

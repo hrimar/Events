@@ -53,7 +53,7 @@ else
                         <td class="text-nowrap">
                             @submission.StartDate.ToString("dd.MM.yyyy")@(submission.EndDate.HasValue ? " – " + submission.EndDate.Value.ToString("dd.MM.yyyy") : "")
                         </td>
-                        <td>@(submission.CanonicalVenue?.Name ?? submission.NewVenueName + " (new)")</td>
+                        <td>@(submission.CanonicalVenue?.Name ?? submission.VenueText + " (not mapped)")</td>
                         <td>@submission.OrganizerName</td>
                         <td class="text-nowrap">@SofiaTimeZone.FromUtc(submission.SubmittedAtUtc).ToString("dd.MM.yyyy HH:mm")</td>
                         <td>@submission.Status</td>

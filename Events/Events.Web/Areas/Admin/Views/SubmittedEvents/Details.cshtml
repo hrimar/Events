@@ -103,7 +103,7 @@
                     <div class="mb-3">
                         <label asp-for="Form.CanonicalVenueId" class="form-label">Venue</label>
                         <select asp-for="Form.CanonicalVenueId" class="form-select" disabled="@(!Model.IsEditable)">
-                            <option value="">New venue (name and address below)</option>
+                            <option value="">Not mapped - the text below becomes the location (map it later in Venues - Unmapped)</option>
                             @foreach (var venue in Model.Venues)
                             {
                                 <option value="@venue.Id" selected="@(venue.Id == Model.Form.CanonicalVenueId)">@venue.Name</option>
@@ -111,15 +111,10 @@
                         </select>
                         <span asp-validation-for="Form.CanonicalVenueId" class="text-danger small"></span>
                     </div>
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label asp-for="Form.NewVenueName" class="form-label">New venue name</label>
-                            <input asp-for="Form.NewVenueName" class="form-control" disabled="@(!Model.IsEditable)" />
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label asp-for="Form.NewVenueAddress" class="form-label">New venue address</label>
-                            <input asp-for="Form.NewVenueAddress" class="form-control" disabled="@(!Model.IsEditable)" />
-                        </div>
+                    <div class="mb-3">
+                        <label asp-for="Form.VenueText" class="form-label">Venue name and address (typed by the organizer)</label>
+                        <input asp-for="Form.VenueText" class="form-control" maxlength="300" disabled="@(!Model.IsEditable)" />
+                        <span asp-validation-for="Form.VenueText" class="text-danger small"></span>
                     </div>
 
                     <div class="mb-3">

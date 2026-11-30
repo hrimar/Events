@@ -29,8 +29,8 @@ public class AddEventPageViewModel
     // Subcategories with their category id, filtered in the browser by the chosen category.
     public List<AddEventSubCategoryOption> SubCategories { get; set; } = new();
 
-    // Venue names for the datalist, in the language of the page.
-    public List<string> VenueNames { get; set; } = new();
+    // Venues for the drop-down, in the language of the page ("Other venue" is added by the view).
+    public List<SelectListItem> Venues { get; set; } = new();
 }
 
 public sealed record AddEventSubCategoryOption(int Id, int CategoryId, string Name);

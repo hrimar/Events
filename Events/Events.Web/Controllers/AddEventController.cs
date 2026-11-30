@@ -116,8 +116,7 @@ public class AddEventController : Controller
             EndDate = form.GetEndDateOrNull(),
             StartTime = form.TimeUnknown ? null : form.StartTime,
             CanonicalVenueId = venueId,
-            NewVenueName = form.VenueNotListed ? TrimToNull(form.NewVenueName) : null,
-            NewVenueAddress = form.VenueNotListed ? TrimToNull(form.NewVenueAddress) : null,
+            VenueText = form.IsOtherVenue ? TrimToNull(form.VenueText) : null,
             // Plain text; line breaks are kept and the text is HTML-encoded when the event is created (11.2).
             Description = form.Description.Trim().Replace("\r\n", "\n"),
             ImageUrl = MediaImagePaths.ToUrl(MediaImagePaths.LargeBlobName(imageId)),
@@ -221,10 +220,9 @@ public class AddEventController : Controller
             .OrderBy(s => s.Name)
             .ToList();
 
-        model.VenueNames = (await _venueService.GetAllAsync())
-            .Select(v => v.LocalizedName(isEnglish))
-            .Distinct(StringComparer.OrdinalIgnoreCase)
-            .OrderBy(n => n)
+        model.Venues = (await _venueService.GetAllAsync())
+            .Select(v => new SelectListItem(v.LocalizedName(isEnglish), v.Id.ToString()))
+            .OrderBy(v => v.Text)
             .ToList();
     }
 
@@ -291,26 +289,21 @@ public class AddEventController : Controller
         }
     }
 
-    // Id of the venue picked from the list; an error when the name is not in the list and "not in the list" is not ticked.
+    // Id of the venue picked from the list; null for "Other venue". An error when the id is not a known venue.
     private int? ResolveVenue(AddEventFormModel form, List<CanonicalVenue> venues)
     {
-        if (form.VenueNotListed || string.IsNullOrWhiteSpace(form.VenueName))
+        if (!form.VenueId.HasValue || form.IsOtherVenue)
         {
             return null;
         }
 
-        var name = form.VenueName.Trim();
-        var venue = venues.FirstOrDefault(v =>
-            string.Equals(v.Name, name, StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(v.NameEn, name, StringComparison.OrdinalIgnoreCase) ||
-            string.Equals(v.LocalizedName(isEnglish: true), name, StringComparison.OrdinalIgnoreCase));
-
-        if (venue == null)
+        if (venues.All(v => v.Id != form.VenueId.Value))
         {
-            ModelState.AddModelError(FormKey(nameof(AddEventFormModel.VenueName)), _localizer["AddEvent_Val_VenueNotFound"]);
+            ModelState.AddModelError(FormKey(nameof(AddEventFormModel.VenueId)), _localizer["AddEvent_Val_VenueNotFound"]);
+            return null;
         }
 
-        return venue?.Id;
+        return form.VenueId.Value;
     }
 
     // The subcategory only when it belongs to the chosen category.
