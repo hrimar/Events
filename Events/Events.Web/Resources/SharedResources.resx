@@ -2397,4 +2397,330 @@
   <data name="Details_InfoRedirect" xml:space="preserve">
     <value>Ще бъдете пренасочени към официалния сайт на събитието</value>
   </data>
+  <!-- GS-REQ-011: account confirmation -->
+  <data name="Email_Confirm_Subject" xml:space="preserve">
+    <value>Потвърди имейла си за Go Sofia</value>
+  </data>
+  <data name="Email_Confirm_Greeting" xml:space="preserve">
+    <value>Здравей,</value>
+  </data>
+  <data name="Email_Confirm_Intro" xml:space="preserve">
+    <value>Благодарим, че се регистрира в Go Sofia. За да потвърдиш имейла си, отвори линка по-долу.</value>
+  </data>
+  <data name="Email_Confirm_Link" xml:space="preserve">
+    <value>Потвърди имейла</value>
+  </data>
+  <data name="Email_Confirm_Ignore" xml:space="preserve">
+    <value>Ако регистрацията не е направена от теб, просто игнорирай това писмо.</value>
+  </data>
+  <data name="Msg_Login_EmailNotConfirmed" xml:space="preserve">
+    <value>Имейлът ти още не е потвърден. Отвори линка от писмото за потвърждение или поискай ново писмо по-долу.</value>
+  </data>
+  <data name="ConfirmEmail_Continue" xml:space="preserve">
+    <value>Продължи</value>
+  </data>
+  <!-- GS-REQ-011: Add event form -->
+  <data name="Footer_AddEvent" xml:space="preserve">
+    <value>Добави събитие</value>
+  </data>
+  <data name="AddEvent_Title" xml:space="preserve">
+    <value>Добави събитие</value>
+  </data>
+  <data name="AddEvent_Heading" xml:space="preserve">
+    <value>Добави събитие</value>
+  </data>
+  <data name="AddEvent_Intro" xml:space="preserve">
+    <value>Организираш събитие в София? Изпрати го тук. Ще го прегледаме и публикуваме до 2 работни дни.</value>
+  </data>
+  <data name="AddEvent_GuestText" xml:space="preserve">
+    <value>За да добавиш събитие, влез в профила си или се регистрирай.</value>
+  </data>
+  <data name="AddEvent_Login" xml:space="preserve">
+    <value>Вход</value>
+  </data>
+  <data name="AddEvent_Register" xml:space="preserve">
+    <value>Регистрация</value>
+  </data>
+  <data name="AddEvent_EmailNotConfirmedText" xml:space="preserve">
+    <value>Имейлът ти още не е потвърден. Отвори линка от писмото за потвърждение, за да можеш да добавяш събития.</value>
+  </data>
+  <data name="AddEvent_ResendConfirmation" xml:space="preserve">
+    <value>Изпрати отново имейла за потвърждение</value>
+  </data>
+  <data name="AddEvent_ConfirmationSent" xml:space="preserve">
+    <value>Изпратихме ти нов имейл за потвърждение.</value>
+  </data>
+  <data name="AddEvent_LockedText" xml:space="preserve">
+    <value>Профилът ти е блокиран и не можеш да добавяш събития.</value>
+  </data>
+  <data name="AddEvent_RequiredNote" xml:space="preserve">
+    <value>Полетата със * са задължителни.</value>
+  </data>
+  <data name="AddEvent_EventSection" xml:space="preserve">
+    <value>Събитие</value>
+  </data>
+  <data name="AddEvent_Name" xml:space="preserve">
+    <value>Заглавие</value>
+  </data>
+  <data name="AddEvent_Category" xml:space="preserve">
+    <value>Категория</value>
+  </data>
+  <data name="AddEvent_Choose" xml:space="preserve">
+    <value>Избери</value>
+  </data>
+  <data name="AddEvent_SubCategory" xml:space="preserve">
+    <value>Подкатегория</value>
+  </data>
+  <data name="AddEvent_StartDate" xml:space="preserve">
+    <value>Начална дата</value>
+  </data>
+  <data name="AddEvent_StartTime" xml:space="preserve">
+    <value>Начален час</value>
+  </data>
+  <data name="AddEvent_TimeUnknown" xml:space="preserve">
+    <value>Часът още не е известен</value>
+  </data>
+  <data name="AddEvent_EndDate" xml:space="preserve">
+    <value>Крайна дата</value>
+  </data>
+  <data name="AddEvent_EndDateHint" xml:space="preserve">
+    <value>Само за събития в няколко поредни дни (до {0} дни). Ако представленията са в отделни дни, подай всяка дата поотделно.</value>
+  </data>
+  <data name="AddEvent_Venue" xml:space="preserve">
+    <value>Място и адрес</value>
+  </data>
+  <data name="AddEvent_VenueChoose" xml:space="preserve">
+    <value>Избери от списъка</value>
+  </data>
+  <data name="AddEvent_VenueOther" xml:space="preserve">
+    <value>Друго място (въведи име и адрес)</value>
+  </data>
+  <data name="AddEvent_VenueText" xml:space="preserve">
+    <value>Име и адрес</value>
+  </data>
+  <data name="AddEvent_VenueTextHint" xml:space="preserve">
+    <value>Например: Народен театър „Иван Вазов“ — Голяма сцена, ул. „Дякон Игнатий“ 5</value>
+  </data>
+  <data name="AddEvent_Description" xml:space="preserve">
+    <value>Описание на събитието</value>
+  </data>
+  <data name="AddEvent_DescriptionHint" xml:space="preserve">
+    <value>От 50 до 3000 знака, обикновен текст. Новите редове се запазват.</value>
+  </data>
+  <data name="AddEvent_Image" xml:space="preserve">
+    <value>Изображение</value>
+  </data>
+  <data name="AddEvent_ImageHint" xml:space="preserve">
+    <value>JPEG, PNG или WebP, до 10 MB, поне 800×450 пиксела. Можеш да го пуснеш тук.</value>
+  </data>
+  <data name="AddEvent_ChooseImage" xml:space="preserve">
+    <value>Избери изображение</value>
+  </data>
+  <data name="AddEvent_TicketUrl" xml:space="preserve">
+    <value>Линк за билети или регистрация</value>
+  </data>
+  <data name="AddEvent_IsFree" xml:space="preserve">
+    <value>Входът е свободен</value>
+  </data>
+  <data name="AddEvent_NameEn" xml:space="preserve">
+    <value>Заглавие на английски (по желание)</value>
+  </data>
+  <data name="AddEvent_OrganizerSection" xml:space="preserve">
+    <value>Организатор</value>
+  </data>
+  <data name="AddEvent_OrganizerNote" xml:space="preserve">
+    <value>Тези данни не се публикуват. Ползваме ги само за връзка с теб.</value>
+  </data>
+  <data name="AddEvent_OrganizerName" xml:space="preserve">
+    <value>Име на организатора или организацията</value>
+  </data>
+  <data name="AddEvent_OrganizerEmail" xml:space="preserve">
+    <value>Имейл (от профила ти; на него ще получаваш съобщения за статуса)</value>
+  </data>
+  <data name="AddEvent_OrganizerPhone" xml:space="preserve">
+    <value>Телефон</value>
+  </data>
+  <data name="AddEvent_OrganizerWebsite" xml:space="preserve">
+    <value>Уебсайт или Facebook страница</value>
+  </data>
+  <data name="AddEvent_ConsentBefore" xml:space="preserve">
+    <value>Потвърждавам, че имам право да публикувам тази информация и изображението, и приемам</value>
+  </data>
+  <data name="AddEvent_ConsentLink" xml:space="preserve">
+    <value>Политиката за поверителност</value>
+  </data>
+  <data name="AddEvent_Submit" xml:space="preserve">
+    <value>Изпрати събитието</value>
+  </data>
+  <data name="AddEvent_ThanksTitle" xml:space="preserve">
+    <value>Благодарим!</value>
+  </data>
+  <data name="AddEvent_ThanksHeading" xml:space="preserve">
+    <value>Благодарим!</value>
+  </data>
+  <data name="AddEvent_ThanksText" xml:space="preserve">
+    <value>Получихме събитието „{0}“. Ще го прегледаме и ще ти пишем на {1}.</value>
+  </data>
+  <data name="AddEvent_AddAnother" xml:space="preserve">
+    <value>Добави още едно събитие</value>
+  </data>
+  <data name="AddEvent_BackHome" xml:space="preserve">
+    <value>Към началната страница</value>
+  </data>
+  <data name="AddEvent_Val_Required" xml:space="preserve">
+    <value>Полето е задължително.</value>
+  </data>
+  <data name="AddEvent_Val_NameLength" xml:space="preserve">
+    <value>Заглавието трябва да е от 5 до 150 знака.</value>
+  </data>
+  <data name="AddEvent_Val_NameEnLength" xml:space="preserve">
+    <value>Заглавието на английски може да е до 150 знака.</value>
+  </data>
+  <data name="AddEvent_Val_VenueLength" xml:space="preserve">
+    <value>Името и адресът може да са до 300 знака.</value>
+  </data>
+  <data name="AddEvent_Val_DescriptionLength" xml:space="preserve">
+    <value>Описанието трябва да е от 50 до 3000 знака.</value>
+  </data>
+  <data name="AddEvent_Val_UrlLength" xml:space="preserve">
+    <value>Линкът може да е до 500 знака.</value>
+  </data>
+  <data name="AddEvent_Val_Https" xml:space="preserve">
+    <value>Линкът трябва да започва с https://</value>
+  </data>
+  <data name="AddEvent_Val_OrganizerLength" xml:space="preserve">
+    <value>Името трябва да е от 2 до 100 знака.</value>
+  </data>
+  <data name="AddEvent_Val_PhoneLength" xml:space="preserve">
+    <value>Телефонът може да е до 30 знака.</value>
+  </data>
+  <data name="AddEvent_Val_StartInPast" xml:space="preserve">
+    <value>Началната дата не може да е преди днес.</value>
+  </data>
+  <data name="AddEvent_Val_StartTooFar" xml:space="preserve">
+    <value>Началната дата може да е най-много 12 месеца напред.</value>
+  </data>
+  <data name="AddEvent_Val_EndBeforeStart" xml:space="preserve">
+    <value>Крайната дата не може да е преди началната.</value>
+  </data>
+  <data name="AddEvent_Val_PeriodTooLong" xml:space="preserve">
+    <value>Периодът може да е най-много {0} дни. Подай отделните дати поотделно.</value>
+  </data>
+  <data name="AddEvent_Val_VenueRequired" xml:space="preserve">
+    <value>Избери място от списъка или „Друго място“.</value>
+  </data>
+  <data name="AddEvent_Val_VenueNotFound" xml:space="preserve">
+    <value>Няма такова място в списъка. Избери отново.</value>
+  </data>
+  <data name="AddEvent_Val_Consent" xml:space="preserve">
+    <value>Трябва да потвърдиш, за да изпратиш събитието.</value>
+  </data>
+  <data name="AddEvent_Val_ImageRequired" xml:space="preserve">
+    <value>Избери изображение.</value>
+  </data>
+  <data name="AddEvent_Val_ImageTooLarge" xml:space="preserve">
+    <value>Изображението е по-голямо от 10 MB.</value>
+  </data>
+  <data name="AddEvent_Val_ImageType" xml:space="preserve">
+    <value>Изображението трябва да е JPEG, PNG или WebP.</value>
+  </data>
+  <data name="AddEvent_Val_ImageTooSmall" xml:space="preserve">
+    <value>Изображението трябва да е поне 800×450 пиксела.</value>
+  </data>
+  <data name="AddEvent_Val_ImageFailed" xml:space="preserve">
+    <value>Изображението не можа да бъде записано. Опитай отново.</value>
+  </data>
+  <!-- GS-REQ-011: submission e-mails -->
+  <data name="Email_Greeting" xml:space="preserve">
+    <value>Здравей,</value>
+  </data>
+  <data name="Email_Yes" xml:space="preserve">
+    <value>Да</value>
+  </data>
+  <data name="Email_SubmissionReceived_Subject" xml:space="preserve">
+    <value>Получихме събитието „{0}“</value>
+  </data>
+  <data name="Email_SubmissionReceived_MyEvents" xml:space="preserve">
+    <value>Статуса можеш да следиш в</value>
+  </data>
+  <data name="Email_SubmissionReceived_MyEventsLink" xml:space="preserve">
+    <value>„Добавени събития“</value>
+  </data>
+  <data name="Email_SubmissionReceived_Summary" xml:space="preserve">
+    <value>Изпратени данни</value>
+  </data>
+  <data name="Email_SubmissionAdmin_Subject" xml:space="preserve">
+    <value>Ново предложено събитие: {0}, {1}</value>
+  </data>
+  <data name="Email_SubmissionAdmin_Open" xml:space="preserve">
+    <value>Отвори в админа</value>
+  </data>
+  <!-- GS-REQ-011: My events -->
+  <data name="Nav_MyEvents" xml:space="preserve">
+    <value>Моите събития</value>
+  </data>
+  <data name="Nav_AddedEvents" xml:space="preserve">
+    <value>Добавени събития</value>
+  </data>
+  <data name="MyEvents_Title" xml:space="preserve">
+    <value>Добавени събития</value>
+  </data>
+  <data name="MyEvents_Heading" xml:space="preserve">
+    <value>Добавени събития</value>
+  </data>
+  <data name="MyEvents_Empty" xml:space="preserve">
+    <value>Още нямаш подадени събития.</value>
+  </data>
+  <data name="MyEvents_AddEvent" xml:space="preserve">
+    <value>Добави събитие</value>
+  </data>
+  <data name="MyEvents_EventDate" xml:space="preserve">
+    <value>Дата: {0}</value>
+  </data>
+  <data name="MyEvents_SubmittedOn" xml:space="preserve">
+    <value>Подадено на {0}</value>
+  </data>
+  <data name="MyEvents_StatusPending" xml:space="preserve">
+    <value>Чака одобрение</value>
+  </data>
+  <data name="MyEvents_StatusApproved" xml:space="preserve">
+    <value>Публикувано</value>
+  </data>
+  <data name="MyEvents_StatusRejected" xml:space="preserve">
+    <value>Отхвърлено</value>
+  </data>
+  <data name="MyEvents_ViewEvent" xml:space="preserve">
+    <value>Виж събитието</value>
+  </data>
+  <data name="MyEvents_Reason" xml:space="preserve">
+    <value>Причина: {0}</value>
+  </data>
+  <!-- GS-REQ-011: review e-mails and rejection reasons -->
+  <data name="Email_SubmissionPublished_Subject" xml:space="preserve">
+    <value>Събитието ти е публикувано: „{0}“</value>
+  </data>
+  <data name="Email_SubmissionPublished_Text" xml:space="preserve">
+    <value>Събитието „{0}“ вече е публикувано в Go Sofia. Благодарим ти!</value>
+  </data>
+  <data name="Email_SubmissionPublished_Link" xml:space="preserve">
+    <value>Виж събитието</value>
+  </data>
+  <data name="Email_SubmissionRejected_Subject" xml:space="preserve">
+    <value>Събитието ти не е публикувано: „{0}“</value>
+  </data>
+  <data name="Email_SubmissionRejected_Text" xml:space="preserve">
+    <value>Прегледахме събитието „{0}“ и за съжаление не можем да го публикуваме.</value>
+  </data>
+  <data name="RejectReason_NotInSofia" xml:space="preserve">
+    <value>Не е в София.</value>
+  </data>
+  <data name="RejectReason_MissingInfo" xml:space="preserve">
+    <value>Липсва информация.</value>
+  </data>
+  <data name="RejectReason_Duplicate" xml:space="preserve">
+    <value>Дублира съществуващо събитие.</value>
+  </data>
+  <data name="RejectReason_Rules" xml:space="preserve">
+    <value>Не отговаря на правилата.</value>
+  </data>
 </root>

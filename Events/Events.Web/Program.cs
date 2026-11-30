@@ -201,6 +201,12 @@ static void ConfigureEmail(WebApplicationBuilder builder)
         .ValidateOnStart();
 
     builder.Services.AddTransient<IEmailSender, SmtpEmailSender>();
+    // Localized account confirmation e-mail that keeps the return URL (GS-REQ-011, 11.1).
+    builder.Services.AddScoped<IAccountConfirmationEmailSender, AccountConfirmationEmailSender>();
+
+    // E-mails about organizer "Add event" submissions; the admin address is "EventSubmissions:AdminEmail" (GS-REQ-011, 11.5).
+    builder.Services.Configure<EventSubmissionOptions>(builder.Configuration.GetSection(EventSubmissionOptions.SectionName));
+    builder.Services.AddScoped<IEventSubmissionNotifier, EventSubmissionNotifier>();
 }
 
 static void ConfigureLocalization(WebApplicationBuilder builder)
@@ -295,6 +301,7 @@ static void RegisterServices(WebApplicationBuilder builder)
     builder.Services.AddScoped<IPageSeoMetaRepository, PageSeoMetaRepository>();
     builder.Services.AddScoped<IHomeQuickFilterRepository, HomeQuickFilterRepository>();
     builder.Services.AddScoped<IEventImportJobRepository, EventImportJobRepository>();
+    builder.Services.AddScoped<IEventSubmissionRepository, EventSubmissionRepository>();
 
     // Services
     // This IMemoryCache is shared - also used below by EventImportBatchCache for the bulk create from .xlsx/.csv admin feature.
@@ -314,6 +321,7 @@ static void RegisterServices(WebApplicationBuilder builder)
     builder.Services.AddScoped<IEventsPeriodViewBuilder, EventsPeriodViewBuilder>();
     builder.Services.AddScoped<IVenueService, VenueService>();
     builder.Services.AddScoped<ISiteContentService, SiteContentService>();
+    builder.Services.AddScoped<IEventSubmissionService, EventSubmissionService>();
     builder.Services.AddScoped<ISeoMetaService, SeoMetaService>();
     builder.Services.AddScoped<IHomeQuickFilterService, HomeQuickFilterService>();
 

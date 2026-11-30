@@ -31,6 +31,7 @@ public class EventsDbContext : IdentityDbContext<User>
     public DbSet<EventImportJob> EventImportJobs { get; set; }
     public DbSet<EventImportJobItem> EventImportJobItems { get; set; }
     public DbSet<TranslationCacheEntry> TranslationCacheEntries { get; set; }
+    public DbSet<EventSubmission> EventSubmissions { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -111,6 +112,7 @@ public class EventsDbContext : IdentityDbContext<User>
         ConfigureHomeQuickFilterEntity(modelBuilder);
         ConfigureEventImportJobEntities(modelBuilder);
         ConfigureTranslationCacheEntity(modelBuilder);
+        ConfigureEventSubmissionEntities(modelBuilder);
 
         SeedCategories(modelBuilder);
         SeedSubCategories(modelBuilder);
@@ -260,6 +262,63 @@ public class EventsDbContext : IdentityDbContext<User>
             entity.HasOne<Event>()
                 .WithMany()
                 .HasForeignKey(i => i.EventId)
+                .OnDelete(DeleteBehavior.SetNull);
+        });
+    }
+
+    // Organizer "Add event" submissions (GS-REQ-011, 11.7).
+    private static void ConfigureEventSubmissionEntities(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<EventSubmission>(entity =>
+        {
+            entity.HasKey(s => s.Id);
+            entity.Property(s => s.Culture).IsRequired().HasMaxLength(5).IsUnicode(false);
+            entity.Property(s => s.IpAddress).HasMaxLength(45).IsUnicode(false);
+            entity.Property(s => s.Name).IsRequired().HasMaxLength(150);
+            entity.Property(s => s.NameEn).HasMaxLength(150);
+            entity.Property(s => s.StartDate).HasColumnType("date");
+            entity.Property(s => s.EndDate).HasColumnType("date");
+            entity.Property(s => s.VenueText).HasMaxLength(300);
+            entity.Property(s => s.Description).IsRequired().HasMaxLength(3000);
+            entity.Property(s => s.ImageUrl).IsRequired().HasMaxLength(500);
+            entity.Property(s => s.ThumbnailUrl).IsRequired().HasMaxLength(500);
+            entity.Property(s => s.TicketUrl).HasMaxLength(500);
+            entity.Property(s => s.OrganizerName).IsRequired().HasMaxLength(100);
+            entity.Property(s => s.OrganizerPhone).HasMaxLength(30);
+            entity.Property(s => s.OrganizerWebsite).HasMaxLength(500);
+            entity.Property(s => s.RejectionReason).HasMaxLength(500);
+            entity.Property(s => s.ReviewedByUserId).HasMaxLength(450);
+            entity.Property(s => s.ReviewedBy).HasMaxLength(256);
+
+            // Deleting an account deletes its submissions (personal data); published events stay.
+            entity.HasOne(s => s.User)
+                .WithMany()
+                .HasForeignKey(s => s.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(s => s.Category)
+                .WithMany()
+                .HasForeignKey(s => s.CategoryId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(s => s.SubCategory)
+                .WithMany()
+                .HasForeignKey(s => s.SubCategoryId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            entity.HasOne(s => s.CanonicalVenue)
+                .WithMany()
+                .HasForeignKey(s => s.CanonicalVenueId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            // Admin list by status (oldest first) and "My events" (newest first).
+            entity.HasIndex(s => new { s.Status, s.SubmittedAtUtc });
+            entity.HasIndex(s => new { s.UserId, s.SubmittedAtUtc });
+
+            // No navigation to Event: deleting the event keeps the submission and only clears the link.
+            entity.HasOne<Event>()
+                .WithMany()
+                .HasForeignKey(s => s.PublishedEventId)
                 .OnDelete(DeleteBehavior.SetNull);
         });
     }
