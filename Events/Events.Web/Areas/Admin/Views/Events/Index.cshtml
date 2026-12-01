@@ -6,6 +6,8 @@
     var filters = Model.Filters;
     var events = Model.Events;
     var pageSize = events.PageSize;
+    // Current list URL with all filters, sorting and page; posted back so actions can return to the same view
+    var currentListUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
 
     Func<string, string> buildSortUrl = column =>
     {
@@ -375,7 +377,7 @@
                             </td>
                             <td>
                                 <div class="btn-group btn-group-sm">
-                                    <a asp-action="Edit" asp-route-id="@evt.Id" class="btn btn-outline-primary" title="Edit">
+                                    <a asp-action="Edit" asp-route-id="@evt.Id" asp-route-returnUrl="@currentListUrl" class="btn btn-outline-primary" title="Edit">
                                         <i class="fas fa-edit"></i>
                                     </a>
                                     <a asp-area="" asp-controller="Events" asp-action="Details" asp-route-id="@evt.Id" 
@@ -452,6 +454,7 @@ else
 <form id="deleteForm" method="post" asp-action="Delete" style="display: none;">
     @Html.AntiForgeryToken()
     <input type="hidden" id="deleteId" name="id" value="" />
+    <input type="hidden" name="returnUrl" value="@currentListUrl" />
 </form>
 
 <!-- Bulk Operations Modal -->
@@ -466,6 +469,7 @@ else
             </div>
             <form id="bulkOperationsForm" method="post" asp-action="BulkApplyChanges">
                 @Html.AntiForgeryToken()
+                <input type="hidden" name="returnUrl" value="@currentListUrl" />
                 <div class="modal-body">
                     <div id="selectedEventsInput"></div>
 

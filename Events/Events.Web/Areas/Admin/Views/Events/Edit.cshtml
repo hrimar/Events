@@ -2,11 +2,14 @@
 
 @{
     ViewData["Title"] = "Edit Event";
+    // Filtered list URL the admin came from; falls back to the plain list for missing or non-local URLs
+    var returnUrl = ViewData["ReturnUrl"] as string;
+    var backToListUrl = Url.IsLocalUrl(returnUrl) ? returnUrl : Url.Action("Index");
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h1><i class="fas fa-edit me-2"></i>Edit Event</h1>
-    <a asp-action="Index" class="btn btn-outline-secondary">
+    <a href="@backToListUrl" class="btn btn-outline-secondary">
         <i class="fas fa-arrow-left me-2"></i>Back to List
     </a>
 </div>
@@ -16,6 +19,7 @@
         <form asp-action="Edit" method="post" id="editEventForm">
             @Html.AntiForgeryToken()
             <input type="hidden" asp-for="Id" />
+            <input type="hidden" name="returnUrl" value="@returnUrl" />
             <input type="hidden" asp-for="ThumbnailUrl" id="ThumbnailUrl" />
             
             <!-- Basic Information Card -->
@@ -299,7 +303,7 @@
                 <button type="submit" class="btn btn-primary btn-lg">
                     <i class="fas fa-save me-2"></i>Save Changes
                 </button>
-                <a asp-action="Index" class="btn btn-secondary btn-lg">
+                <a href="@backToListUrl" class="btn btn-secondary btn-lg">
                     <i class="fas fa-times me-2"></i>Cancel
                 </a>
                 <button type="button" class="btn btn-danger btn-lg ms-auto" data-bs-toggle="modal" data-bs-target="#deleteModal">
@@ -429,6 +433,7 @@
                 <form asp-action="Delete" method="post" style="display: inline;">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
                     <button type="submit" class="btn btn-danger">
                         <i class="fas fa-trash me-2"></i>Delete Event
                     </button>

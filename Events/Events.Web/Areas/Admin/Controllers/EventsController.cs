@@ -291,8 +291,10 @@ public class EventsController : Controller
     }
 
     // GET: Admin/Events/Edit/5
-    public async Task<IActionResult> Edit(int id)
+    public async Task<IActionResult> Edit(int id, string? returnUrl = null)
     {
+        ViewData["ReturnUrl"] = returnUrl;
+
         try
         {
             var eventEntity = await _eventService.GetEventByIdAsync(id);
@@ -365,8 +367,10 @@ public class EventsController : Controller
     // POST: Admin/Events/Edit/5
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, EditEventViewModel model)
+    public async Task<IActionResult> Edit(int id, EditEventViewModel model, string? returnUrl = null)
     {
+        ViewData["ReturnUrl"] = returnUrl;
+
         try
         {
             if (id != model.Id)
@@ -465,7 +469,7 @@ public class EventsController : Controller
 
             TempData["SuccessMessage"] = $"Event '{eventEntity.Name}' has been updated successfully.";
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToIndex(returnUrl);
         }
         catch (Exception ex)
         {
@@ -501,7 +505,7 @@ public class EventsController : Controller
     // POST: Admin/Events/Delete/5
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Delete(int id)
+    public async Task<IActionResult> Delete(int id, string? returnUrl = null)
     {
         try
         {
@@ -524,13 +528,13 @@ public class EventsController : Controller
 
             TempData["SuccessMessage"] = $"Event '{eventName}' has been deleted successfully along with its images.";
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToIndex(returnUrl);
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error deleting event {EventId}", id);
             TempData["ErrorMessage"] = "An error occurred while deleting the event.";
-            return RedirectToAction(nameof(Index));
+            return RedirectToIndex(returnUrl);
         }
     }
 
@@ -692,20 +696,20 @@ public class EventsController : Controller
     // POST: Admin/Events/BulkApplyChanges
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> BulkApplyChanges(BulkEventOperationViewModel model)
+    public async Task<IActionResult> BulkApplyChanges(BulkEventOperationViewModel model, string? returnUrl = null)
     {
         try
         {
             if (model?.SelectedEventIds == null || model.SelectedEventIds.Count == 0)
             {
                 TempData["ErrorMessage"] = "No events selected.";
-                return RedirectToAction(nameof(Index));
+                return RedirectToIndex(returnUrl);
             }
 
             if (model.OperationsToApply == null || model.OperationsToApply.Count == 0)
             {
                 TempData["ErrorMessage"] = "No operations selected.";
-                return RedirectToAction(nameof(Index));
+                return RedirectToIndex(returnUrl);
             }
 
             // Batch operation strategy: load all events, modify in memory, update in batch
@@ -798,14 +802,17 @@ public class EventsController : Controller
                 ? $"Bulk operations completed successfully: {string.Join(", ", successMessages)}."
                 : "Bulk operations completed.";
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToIndex(returnUrl);
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error applying bulk operations");
             TempData["ErrorMessage"] = "An error occurred while applying bulk operations.";
-            return RedirectToAction(nameof(Index));
+            return RedirectToIndex(returnUrl);
         }
     }
+
+    // Returns to the filtered list the admin came from; falls back to Index for missing or non-local URLs (open redirect protection).
+    private IActionResult RedirectToIndex(string? returnUrl) => Url.IsLocalUrl(returnUrl) ? LocalRedirect(returnUrl!) : RedirectToAction(nameof(Index));
 
 }
