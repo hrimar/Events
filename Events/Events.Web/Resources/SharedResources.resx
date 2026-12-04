@@ -495,6 +495,9 @@
   <data name="Details_TicketRedirect" xml:space="preserve">
     <value>Ще бъдете пренасочени към официалния сайт за билети</value>
   </data>
+  <data name="Ad_Label" xml:space="preserve">
+    <value>Реклама</value>
+  </data>
   <data name="Details_TicketNotAvailable" xml:space="preserve">
     <value>Информация за билети не е налична</value>
   </data>

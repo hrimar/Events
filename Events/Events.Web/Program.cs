@@ -288,6 +288,8 @@ static void RegisterServices(WebApplicationBuilder builder)
     // /health, checked by the App Service platform (health_check_path in Terraform) and available
     // for manual/external monitoring - verifies the app can actually reach the database.
     builder.Services.AddHealthChecks().AddDbContextCheck<EventsDbContext>();
+    // Google AdSense ad units (publisher id, slots, test mode).
+    builder.Services.Configure<AdSenseOptions>(builder.Configuration.GetSection(AdSenseOptions.SectionName));
 
     // Repositories
     builder.Services.AddScoped<IEventRepository, EventRepository>();

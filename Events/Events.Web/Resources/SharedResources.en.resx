@@ -172,6 +172,7 @@
   <data name="Details_MoreFreeEvents" xml:space="preserve"><value>More Free Events</value></data>
   <data name="Details_BuyTickets" xml:space="preserve"><value>Buy Tickets</value></data>
   <data name="Details_TicketRedirect" xml:space="preserve"><value>You'll be redirected to the official ticketing site</value></data>
+  <data name="Ad_Label" xml:space="preserve"><value>Advertisement</value></data>
   <data name="Details_TicketNotAvailable" xml:space="preserve"><value>Ticket information not available</value></data>
   <data name="Details_YouMightLike" xml:space="preserve"><value>You Might Also Like</value></data>
   <data name="Details_ViewAllCategoryEvents" xml:space="preserve"><value>View All</value></data>
