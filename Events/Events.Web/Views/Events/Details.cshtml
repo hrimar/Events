@@ -5,6 +5,7 @@
 @using Microsoft.Extensions.Localization
 @inject IStringLocalizer<SharedResources> Localizer
 @inject ISiteUrlProvider SiteUrlProvider
+@inject Microsoft.Extensions.Options.IOptions<Events.Web.Options.AdSenseOptions> AdSenseOptionsAccessor
 
 @{
     var relatedEvents = ViewBag.RelatedEvents as List<Events.Web.Models.EventViewModel> ?? new List<Events.Web.Models.EventViewModel>();
@@ -203,8 +204,8 @@
 
         <!-- Sidebar -->
         <div class="col-lg-4">
-            <!-- Action Card: "Buy tickets", "Save" and "Share" in one place. From 992px it follows the screen beside the
-                 description; on phones it stays below the description (requester's decision, GS-REQ-008). -->
+            <!-- Action Card: "Buy tickets", "Save" and "Share" in one place; on phones it stays below the description
+                 (requester's decision, GS-REQ-008). It does not follow the screen, so the ad below stays visible. -->
             <div class="card border-0 shadow-sm mt-4 mt-lg-0 mb-4 gs-details-actions">
                 <div class="card-body text-center">
                     @* A free event has no tickets to buy: the same link reads "More info" (requester's decision) *@
@@ -269,6 +270,11 @@
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <!-- Google AdSense ad unit under the "Buy tickets" card -->
+            <div class="gs-details-ad mb-4">
+                <partial name="_AdSenseUnit" model="AdSenseOptionsAccessor.Value.EventDetailsSlot" />
             </div>
         </div>
     </div>
@@ -393,13 +399,9 @@
             min-width: 0;
         }
 
-        /* The ticket block follows the screen beside the description; the site header is not sticky, so 24px from
-           the top. On phones the column is below the description and the block stays in place. */
-        @@media (min-width: 992px) {
-            .gs-details-actions {
-                position: sticky;
-                top: 24px;
-            }
+        /* Ad under the "Buy tickets" card: the space is reserved, so the page does not jump when the ad loads */
+        .gs-details-ad .gs-ad-unit {
+            min-height: 250px;
         }
     </style>
 }

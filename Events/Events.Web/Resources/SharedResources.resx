@@ -495,6 +495,9 @@
   <data name="Details_TicketRedirect" xml:space="preserve">
     <value>Ще бъдете пренасочени към официалния сайт за билети</value>
   </data>
+  <data name="Ad_Label" xml:space="preserve">
+    <value>Реклама</value>
+  </data>
   <data name="Details_TicketNotAvailable" xml:space="preserve">
     <value>Информация за билети не е налична</value>
   </data>
@@ -696,8 +699,11 @@
   <data name="Privacy_S6_Item2" xml:space="preserve">
     <value>Услуга за изпращане на имейли (само за системни съобщения)</value>
   </data>
+  <data name="Privacy_S6_Item3" xml:space="preserve">
+    <value>Google (Google AdSense) - за показване на реклами в сайта, вижте раздел 7</value>
+  </data>
   <data name="Privacy_S6_Note" xml:space="preserve">
-    <value>Данните НЕ се продават и НЕ се предоставят за маркетингови цели на трети страни.</value>
+    <value>Данните от Вашия профил НЕ се продават и НЕ се предоставят за маркетингови цели на трети страни.</value>
   </data>
   <data name="Privacy_S7_Title" xml:space="preserve">
     <value>7. Бисквитки и аналитични инструменти</value>
@@ -711,8 +717,20 @@
   <data name="Privacy_S7_Item2" xml:space="preserve">
     <value>анализ на използването (напр. Google Analytics)</value>
   </data>
+  <data name="Privacy_S7_Item3" xml:space="preserve">
+    <value>показване на реклами (Google AdSense)</value>
+  </data>
   <data name="Privacy_S7_Note" xml:space="preserve">
     <value>При използване на аналитични инструменти, те ще бъдат конфигурирани в съответствие с приложимите изисквания за защита на данните.</value>
+  </data>
+  <data name="Privacy_S7_Ads" xml:space="preserve">
+    <value>Рекламите в сайта се предоставят от Google AdSense. Google и неговите партньори използват бисквитки за показване на реклами, включително реклами според предишните Ви посещения в този и други сайтове. Персонализирани реклами се показват само ако сте дали съгласие в съобщението за бисквитки; можете да промените или оттеглите съгласието си по всяко време. Повече информация:</value>
+  </data>
+  <data name="Privacy_S7_AdsHowGoogleUses" xml:space="preserve">
+    <value>как Google използва бисквитки в рекламите</value>
+  </data>
+  <data name="Privacy_S7_AdsSettings" xml:space="preserve">
+    <value>Настройки за реклами на Google (изключване на персонализираните реклами)</value>
   </data>
   <data name="Privacy_S8_Title" xml:space="preserve">
     <value>8. Права на потребителите</value>

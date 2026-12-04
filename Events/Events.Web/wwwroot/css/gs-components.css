@@ -941,3 +941,11 @@ a.gs-tag:focus-visible {
   font-size: 19px;
   font-weight: 800;
 }
+
+/* Google AdSense ad unit (_AdSenseUnit): small "Advertisement" label above the ad. */
+.gs-ad-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  text-align: center;
+}
