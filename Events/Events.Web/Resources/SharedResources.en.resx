@@ -246,12 +246,17 @@
   <data name="Privacy_S6_Intro" xml:space="preserve"><value>Personal data may be processed by:</value></data>
   <data name="Privacy_S6_Item1" xml:space="preserve"><value>Hosting provider (Microsoft Azure – within the EU)</value></data>
   <data name="Privacy_S6_Item2" xml:space="preserve"><value>Email delivery service (for system messages only)</value></data>
-  <data name="Privacy_S6_Note" xml:space="preserve"><value>Data is NOT sold and is NOT shared with third parties for marketing purposes.</value></data>
+  <data name="Privacy_S6_Item3" xml:space="preserve"><value>Google (Google AdSense) – for showing ads on the website, see section 7</value></data>
+  <data name="Privacy_S6_Note" xml:space="preserve"><value>Your account data is NOT sold and is NOT shared with third parties for marketing purposes.</value></data>
   <data name="Privacy_S7_Title" xml:space="preserve"><value>7. Cookies and Analytics</value></data>
   <data name="Privacy_S7_Intro" xml:space="preserve"><value>The website may use cookies for:</value></data>
   <data name="Privacy_S7_Item1" xml:space="preserve"><value>proper functioning of the platform</value></data>
   <data name="Privacy_S7_Item2" xml:space="preserve"><value>usage analysis (e.g. Google Analytics)</value></data>
+  <data name="Privacy_S7_Item3" xml:space="preserve"><value>showing ads (Google AdSense)</value></data>
   <data name="Privacy_S7_Note" xml:space="preserve"><value>When analytical tools are used, they will be configured in accordance with applicable data protection requirements.</value></data>
+  <data name="Privacy_S7_Ads" xml:space="preserve"><value>Ads on the website are provided by Google AdSense. Google and its partners use cookies to show ads, including ads based on your previous visits to this and other websites. Personalized ads are shown only if you have given your consent in the cookie consent message; you can change or withdraw your consent at any time. More information:</value></data>
+  <data name="Privacy_S7_AdsHowGoogleUses" xml:space="preserve"><value>how Google uses cookies in advertising</value></data>
+  <data name="Privacy_S7_AdsSettings" xml:space="preserve"><value>Google Ad Settings (to turn off personalized ads)</value></data>
   <data name="Privacy_S8_Title" xml:space="preserve"><value>8. User Rights</value></data>
   <data name="Privacy_S8_Intro" xml:space="preserve"><value>Under GDPR, you have the right to:</value></data>
   <data name="Privacy_S8_Item1" xml:space="preserve"><value>access your data</value></data>
