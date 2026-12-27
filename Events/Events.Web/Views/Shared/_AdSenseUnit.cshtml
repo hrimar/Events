@@ -1,30 +1,27 @@
-@using Events.Web.Options
 @using Events.Web.Resources
 @using Microsoft.Extensions.Localization
-@using Microsoft.Extensions.Options
-@model string
-@inject IOptions<AdSenseOptions> AdSenseOptionsAccessor
+@model Events.Web.Options.AdSenseUnit
 @inject IStringLocalizer<SharedResources> Localizer
-@* One Google AdSense ad unit; the model is the ad slot id. Renders nothing when AdSense is disabled or the slot
-   is not configured. The "async" loader may appear several times on a page: the browser loads it only once. *@
-@{
-    var adSense = AdSenseOptionsAccessor.Value;
-}
-@if (adSense.Enabled && !string.IsNullOrWhiteSpace(adSense.ClientId) && !string.IsNullOrWhiteSpace(Model))
-{
-    <div class="gs-ad-unit">
-        <small class="gs-ad-label text-muted">@Localizer["Ad_Label"]</small>
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=@adSense.ClientId"
-                crossorigin="anonymous"></script>
-        <ins class="adsbygoogle"
-             style="display:block"
-             data-ad-client="@adSense.ClientId"
-             data-ad-slot="@Model"
-             data-ad-format="auto"
-             data-full-width-responsive="true"
-             data-adtest="@(adSense.TestMode ? "on" : null)"></ins>
-        <script>
-            (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
-    </div>
-}
+
+<div class="gs-ad-unit">
+    <small class="gs-ad-label text-muted">@Localizer["Ad_Label"]</small>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=@Model.ClientId"
+            crossorigin="anonymous"></script>
+    @if (Model.LayoutKey is { } layoutKey)
+    {
+        <ins class="adsbygoogle" style="display:block"
+             data-ad-client="@Model.ClientId" data-ad-slot="@Model.Slot"
+             data-ad-format="fluid" data-ad-layout-key="@layoutKey"
+             data-adtest="@(Model.TestMode ? "on" : null)"></ins>
+    }
+    else
+    {
+        <ins class="adsbygoogle" style="display:block"
+             data-ad-client="@Model.ClientId" data-ad-slot="@Model.Slot"
+             data-ad-format="auto" data-full-width-responsive="true"
+             data-adtest="@(Model.TestMode ? "on" : null)"></ins>
+    }
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+</div>

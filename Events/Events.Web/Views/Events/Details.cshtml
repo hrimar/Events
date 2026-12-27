@@ -273,9 +273,12 @@
             </div>
 
             <!-- Google AdSense ad unit under the "Buy tickets" card -->
-            <div class="gs-details-ad mb-4">
-                <partial name="_AdSenseUnit" model="AdSenseOptionsAccessor.Value.EventDetailsSlot" />
-            </div>
+            @if (AdSenseOptionsAccessor.Value.EventDetailsUnit is { } detailsAd)
+            {
+                <div class="gs-details-ad mb-4">
+                    <partial name="_AdSenseUnit" model="detailsAd" />
+                </div>
+            }
         </div>
     </div>
 
