@@ -3,6 +3,7 @@
 @using Events.Web.Localization
 @using Microsoft.Extensions.Localization
 @inject IStringLocalizer<SharedResources> Localizer
+@inject Microsoft.Extensions.Options.IOptions<Events.Web.Options.AdSenseOptions> AdSenseOptionsAccessor
 
 @{
     ViewData["Title"] = Model.PageTitle;
@@ -157,9 +158,13 @@
         @if(Model.Events.Items.Any())
         {
             <ul class="gs-event-grid">
-                @foreach(var eventItem in Model.Events.Items)
+                @for (var i = 0; i < Model.Events.Items.Count; i++)
                 {
-                    <li><partial name="_EventCard" model="EventCardViewModel.FromEvent(eventItem)" /></li>
+                    <li><partial name="_EventCard" model="EventCardViewModel.FromEvent(Model.Events.Items[i])" /></li>
+                    @if (i == 1 && AdSenseOptionsAccessor.Value.EventListUnit is { } listAd)
+                    {
+                        <li><partial name="_AdSenseUnit" model="listAd" /></li>
+                    }
                 }
             </ul>
         }
